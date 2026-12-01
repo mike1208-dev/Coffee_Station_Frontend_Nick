@@ -21,6 +21,7 @@ export const BookingForm = () => {
     const resetBooking = bookingStore((state) => state.reset);
     const error = bookingStore((state) => state.error);
     const savedBooking = bookingStore((state) => state.savedBooking);
+    const isSubmitting = bookingStore((state) => state.isSubmitting);
     // The success view shows only after the backend saved the booking.
     const isFormVisible = savedBooking === null;
     const [formData, setFormData] = useState(emptyForm);
@@ -97,7 +98,7 @@ export const BookingForm = () => {
                                         required
                                         maxLength={30}
                                         autoComplete="tel"
-                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
+                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
                                 </div>
                             </div>
 
@@ -161,10 +162,11 @@ export const BookingForm = () => {
 
                             {error && <p className="text-terracotta text-smTxt font-medium">{error}</p>}
 
-                            <Button 
-                                content="Confirm Reservation"
+                            <Button
+                                content={isSubmitting ? "Reserving..." : "Confirm Reservation"}
                                 className="mdRound_dark_btn-bigSize"
                                 type="submit"
+                                disabled={isSubmitting}
                             />
                         </form>
 
