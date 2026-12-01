@@ -2,6 +2,9 @@ import { create } from "zustand";
 import { productsStore } from "./productsStore";
 import { imageSrc } from "../api/client";
 
+// The backend accepts at most 20 of one product per order.
+const MAX_PER_PRODUCT = 20;
+
 interface cartProductsType {
     id: string;
     name: string;
@@ -15,8 +18,9 @@ type cartStoreType = {
     totalPrice: number;
     totalNum: number;
     addToCart: (id : string) => void;
-    increase: (id: string, x: number) => void,
-    removeItem: (id: string) => void
+    increase: (id: string, x: number) => void;
+    removeItem: (id: string) => void;
+    clearCart: () => void;
 };
 
 export const cartStore = create<cartStoreType>((set, get) => ({
@@ -28,9 +32,9 @@ export const cartStore = create<cartStoreType>((set, get) => ({
     totalNum: 0,
 
     increase: (id, x) => {
-
         const item = get().cartProducts.find((p) => p.id === id);
         if (!item) return;
+        if (item.amount + x > MAX_PER_PRODUCT) return;
 
         if (item.amount + x <= 0) {
             get().removeItem(id);
@@ -78,4 +82,7 @@ export const cartStore = create<cartStoreType>((set, get) => ({
         }));
     },
 
+    clearCart: () => {
+        set({ cartProducts: [], totalPrice: 0, totalNum: 0 });
+    },
 }));
