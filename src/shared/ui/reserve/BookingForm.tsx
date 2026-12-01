@@ -54,7 +54,7 @@ export const BookingForm = () => {
 
                     <div className="p-6 sm:p-8 md:p-12 bg-white/5 lg:bg-transparent relative border-t lg:border-t-0 border-white/10">
 
-                        <form className={`${isFormVisible ? "" : "hidden"} space-y-4 sm:space-y-6 h-full flex flex-col justify-center`} 
+                        <form className={`${isFormVisible ? "" : "hidden"} space-y-4 sm:space-y-6 h-full flex flex-col justify-center`}
                             onSubmit={async (e) => {
                                 e.preventDefault();
                                 const note = formData.note.trim();
