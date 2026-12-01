@@ -81,7 +81,7 @@ export const BookingForm = () => {
                                         onChange={(e) => {setFormData({...formData, name: e.target.value})}} 
                                         required
                                         autoComplete="off"
-                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
+                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
                                 </div>
                             </div>
 
@@ -157,7 +157,7 @@ export const BookingForm = () => {
                                     onChange={(e) => {setFormData({...formData, note: e.target.value})}}
                                     maxLength={500}
                                     rows={2}
-                                    className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3 px-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all resize-none"/>
+                                    className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3 px-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all resize-none"/>
                             </div>
 
                             {error && <p className="text-terracotta text-smTxt font-medium">{error}</p>}
