@@ -2,7 +2,7 @@ import { useState } from "react";
 import { orderStore } from "../../store/orderStore";
 import { Button } from "./buttons/Button";
 
-const inputClass = "w-full bg-white/40 border border-white/30 rounded-xl py-3 px-4 text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all";
+const inputClass = "w-full bg-white/40 border border-white/30 rounded-xl py-3 px-4 text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all";
 
 export const CheckoutForm = () => {
     const [customerName, setCustomerName] = useState("");
@@ -34,6 +34,7 @@ export const CheckoutForm = () => {
                 maxLength={100}
                 autoComplete="name"
                 className={inputClass}
+                aria-label="Your name"
             />
             <input
                 type="tel"
@@ -44,6 +45,7 @@ export const CheckoutForm = () => {
                 maxLength={30}
                 autoComplete="tel"
                 className={inputClass}
+                aria-label="Phone"
             />
             {error && <p className="text-terracotta text-smTxt font-medium">{error}</p>}
             <Button
