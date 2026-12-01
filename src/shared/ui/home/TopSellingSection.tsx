@@ -8,7 +8,6 @@ import { ProductsStatus } from "../product/ProductsStatus";
 export const TopSellingSection = () => {
 
     const products = productsStore((state) => state.products);
-    
     return (
         <section className="py-16 sm:py-24 relative overflow-hidden">
             <div className="container mx-auto px-6 relative z-10">
