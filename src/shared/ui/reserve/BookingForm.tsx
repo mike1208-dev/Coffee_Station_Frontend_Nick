@@ -2,7 +2,7 @@ import { LuSparkles, LuClock4, LuUser, LuCalendar, LuCheck, LuPhone } from "reac
 import { bookingStore, type BookingTime } from "../../../store/bookingStore";
 import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // The value goes to the backend, the label is what the customer sees.
 const TIMES: { value: BookingTime; label: string }[] = [
@@ -22,6 +22,7 @@ export const BookingForm = () => {
     const error = bookingStore((state) => state.error);
     const savedBooking = bookingStore((state) => state.savedBooking);
     const isSubmitting = bookingStore((state) => state.isSubmitting);
+    useEffect(() => resetBooking, [resetBooking]);
     // The success view shows only after the backend saved the booking.
     const isFormVisible = savedBooking === null;
     const [formData, setFormData] = useState(emptyForm);
