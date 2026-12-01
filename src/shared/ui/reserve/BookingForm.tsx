@@ -1,5 +1,6 @@
 import { LuSparkles, LuClock4, LuUser, LuCalendar, LuCheck, LuPhone } from "react-icons/lu";
-import type { BookingTime } from "../../../store/bookingStore";import { IconBadge } from "../badges/IconBadge";
+import type { BookingTime } from "../../../store/bookingStore";
+import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
 import { useState } from "react";
 
@@ -139,7 +140,7 @@ export const BookingForm = () => {
                                     rows={2}
                                     className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3 px-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all resize-none"/>
                             </div>
-                            
+
                             <Button 
                                 content="Confirm Reservation"
                                 className="mdRound_dark_btn-bigSize"
