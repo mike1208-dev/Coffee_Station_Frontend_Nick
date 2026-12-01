@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { products } from "../../data/products";
+import { productsStore } from "../../../store/productsStore";
+import { imageSrc } from "../../../api/client";
+import { ProductsStatus } from "./ProductsStatus";
 import { Button } from "../buttons/Button";
 import { ProductCard } from "../card/ProductCard";
 
 export const ProductSection = () => {
     
+    const products = productsStore((state) => state.products);
     const [actCategory, setActCategory] = useState("All");
     const category = ["All", "Coffee", "Tea", "Breakfast", "Desserts", "Combos"];
    
@@ -35,11 +38,14 @@ export const ProductSection = () => {
                         })}
                     </div>
                 </div>
+
+                 <ProductsStatus />
+
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-8 min-h-[50vh]">
                     {products.map((item) => {
                         if (actCategory === "All" || actCategory === item.category)
                         return (
-                            <ProductCard id={item.id} name={item.name} description={item.description} price={item.price} img={item.image} rating={item.rating} key={item.id} />
+                            <ProductCard id={item.id} name={item.name} description={item.description} price={item.price} img={imageSrc(item.imageUrl)} rating={item.rating} key={item.id} />
                         );
                     })}
                 </div>
