@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { products } from "../shared/data/products";
+import { productsStore } from "./productsStore";
+import { imageSrc } from "../api/client";
 
 interface cartProductsType {
     id: string;
@@ -47,7 +48,7 @@ export const cartStore = create<cartStoreType>((set, get) => ({
     },
 
     addToCart: (id) => {
-        const product = products.find((p) => p.id === id);
+        const product = productsStore.getState().products.find((p) => p.id === id);
         if (!product) return;
 
         const exists = get().cartProducts.some((p) => p.id === id);
@@ -61,7 +62,7 @@ export const cartStore = create<cartStoreType>((set, get) => ({
             totalNum: state.totalNum + 1,
             cartProducts: [
                 ...state.cartProducts,
-                { id: product.id, name: product.name, price: product.price, image: product.image, amount: 1 },
+                { id: product.id, name: product.name, price: product.price, image: imageSrc(product.imageUrl), amount: 1 },
             ],
         }));
     },
