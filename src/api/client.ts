@@ -27,6 +27,10 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
     const message = (body as ErrorBody)?.error?.message;
     throw new ApiError(message ?? "Something went wrong", res.status);
   }
+  // A "200 OK" without JSON is not our API (for example a wrong VITE_API_URL).
+  if (body === null) {
+    throw new ApiError("Something went wrong", res.status);
+  }
   return body as T;
 };
 
