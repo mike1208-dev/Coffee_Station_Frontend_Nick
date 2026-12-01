@@ -1,7 +1,7 @@
 import { LuShoppingBag, LuX } from "react-icons/lu";
-import { Button } from "./buttons/Button";
 import { CartCard } from "./card/CartCard";
 import { cartStore } from "../../store/cartStore";
+import { CheckoutForm } from "./CheckoutForm";
 
 export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean, setIsCartOpen: (value: boolean) => void}) => {
 
@@ -39,7 +39,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
                     <span>Total</span>
                     <span>${totalPrice.toFixed(2)}</span>
                 </div>
-                <Button className="mdRound_dark_btn-bigSize" content="Checkout"/>
+                <CheckoutForm />
             </div>
         </aside>
     );
