@@ -1,5 +1,5 @@
 import { LuSparkles, LuClock4, LuUser, LuCalendar, LuCheck, LuPhone } from "react-icons/lu";
-import type { BookingTime } from "../../../store/bookingStore";
+import { bookingStore, type BookingTime } from "../../../store/bookingStore";
 import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
 import { useState } from "react";
@@ -17,7 +17,12 @@ const emptyForm = { name: "", phone: "", date: "", guestCount: 2, time: "Morning
 const today = () => new Date().toLocaleDateString("en-CA");
 
 export const BookingForm = () => {
-    const [isFormVisible, setIsFormVisible] = useState(true);
+    const createBooking = bookingStore((state) => state.createBooking);
+    const resetBooking = bookingStore((state) => state.reset);
+    const error = bookingStore((state) => state.error);
+    const savedBooking = bookingStore((state) => state.savedBooking);
+    // The success view shows only after the backend saved the booking.
+    const isFormVisible = savedBooking === null;
     const [formData, setFormData] = useState(emptyForm);
     
     return (
@@ -49,7 +54,20 @@ export const BookingForm = () => {
 
                     <div className="p-6 sm:p-8 md:p-12 bg-white/5 lg:bg-transparent relative border-t lg:border-t-0 border-white/10">
 
-                        <form className={`${isFormVisible ? "" : "hidden"} space-y-4 sm:space-y-6 h-full flex flex-col justify-center`} onSubmit={(e) => {setIsFormVisible(false); e.preventDefault()}}>
+                        <form className={`${isFormVisible ? "" : "hidden"} space-y-4 sm:space-y-6 h-full flex flex-col justify-center`} 
+                            onSubmit={async (e) => {
+                                e.preventDefault();
+                                const note = formData.note.trim();
+                                await createBooking({
+                                    name: formData.name.trim(),
+                                    phone: formData.phone.trim(),
+                                    date: formData.date,
+                                    time: formData.time,
+                                    guestCount: formData.guestCount,
+                                    note: note || undefined,
+                                });
+                            }}
+                        >
                             <div className="space-y-1.5 sm:space-y-2">
                                 <label className="booking_form_label" htmlFor="name">Name</label>
                                 <div className="relative group">
@@ -141,6 +159,8 @@ export const BookingForm = () => {
                                     className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3 px-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all resize-none"/>
                             </div>
 
+                            {error && <p className="text-terracotta text-smTxt font-medium">{error}</p>}
+
                             <Button 
                                 content="Confirm Reservation"
                                 className="mdRound_dark_btn-bigSize"
@@ -156,7 +176,7 @@ export const BookingForm = () => {
                                 <h3 className="text-lgTxt sm:text-smTtl font-serif font-bold text-coffee-900 mb-2">Table Reserved!</h3>
                                 <p className="text-coffee-800/70 text-smTxt sm:text-base">Confirmation sent to your email.</p>
                             </div>
-                            <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {setFormData(emptyForm); setIsFormVisible(true);}}/>
+                            <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {setFormData(emptyForm); resetBooking();}}/>
                         </div>
                         
                     </div>
