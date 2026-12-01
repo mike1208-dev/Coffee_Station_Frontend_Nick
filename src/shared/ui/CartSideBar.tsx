@@ -3,6 +3,7 @@ import { orderStore } from "../../store/orderStore";
 import { CartCard } from "./card/CartCard";
 import { cartStore } from "../../store/cartStore";
 import { CheckoutForm } from "./CheckoutForm";
+import { useEffect } from "react";
 
 export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean, setIsCartOpen: (value: boolean) => void}) => {
 
@@ -12,6 +13,9 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
     const resetOrder = orderStore((state) => state.reset);
     // Show the success view only while the cart is still empty after the order.
     const showSuccess = lastOrder !== null && cartProducts.length === 0;
+    useEffect(() => {
+        if (!isCartOpen) resetOrder();
+    }, [isCartOpen, resetOrder]);
 
     return (
         <aside className={`fixed top-0 right-0 h-full w-full max-w-md backdrop-blur-xl z-50 shadow-2xl flex flex-col border-1 border-white/30 ${isCartOpen ? "" : "hidden"}`}>
@@ -20,7 +24,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
                     <LuShoppingBag />
                     Your Order
                 </h2>
-                <button className="p-2 text-lgTxt hover:bg-white/20 rounded-full transition-colors" onClick={() => {setIsCartOpen(false); resetOrder();}}>
+                <button className="p-2 text-lgTxt hover:bg-white/20 rounded-full transition-colors" onClick={() => {setIsCartOpen(false)}}>
                     <LuX />
                 </button>
             </div>
