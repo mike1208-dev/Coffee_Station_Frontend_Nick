@@ -174,7 +174,13 @@ export const BookingForm = () => {
                             </div>
                             <div>
                                 <h3 className="text-lgTxt sm:text-smTtl font-serif font-bold text-coffee-900 mb-2">Table Reserved!</h3>
-                                <p className="text-coffee-800/70 text-smTxt sm:text-base">Confirmation sent to your email.</p>
+                                {savedBooking && (
+                                    <p className="text-coffee-800/70 text-smTxt sm:text-base">
+                                        {savedBooking.name}, {savedBooking.guestCount} {savedBooking.guestCount === 1 ? "person" : "people"}
+                                        <br />
+                                        {savedBooking.date.slice(0, 10)} at {TIMES.find((t) => t.value === savedBooking.time)?.label}
+                                    </p>
+                                )}
                             </div>
                             <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {setFormData(emptyForm); resetBooking();}}/>
                         </div>
