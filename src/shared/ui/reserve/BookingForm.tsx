@@ -1,11 +1,23 @@
-import { LuSparkles, LuClock4, LuUser, LuCalendar, LuCheck } from "react-icons/lu";
-import { IconBadge } from "../badges/IconBadge";
+import { LuSparkles, LuClock4, LuUser, LuCalendar, LuCheck, LuPhone } from "react-icons/lu";
+import type { BookingTime } from "../../../store/bookingStore";import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
 import { useState } from "react";
 
+// The value goes to the backend, the label is what the customer sees.
+const TIMES: { value: BookingTime; label: string }[] = [
+    { value: "Morning", label: "09:00 AM" },
+    { value: "Afternoon", label: "01:00 PM" },
+    { value: "Evening", label: "06:00 PM" },
+];
+
+const emptyForm = { name: "", phone: "", date: "", guestCount: 2, time: "Morning" as BookingTime, note: "" };
+
+// Today as "YYYY-MM-DD" in the customer's timezone ("en-CA" uses this format).
+const today = () => new Date().toLocaleDateString("en-CA");
+
 export const BookingForm = () => {
     const [isFormVisible, setIsFormVisible] = useState(true);
-    const [formData, setFormData] = useState({name: "", date: "", guests: "2 People", time: "09:00 AM"})
+    const [formData, setFormData] = useState(emptyForm);
     
     return (
         <section className="min-h-screen relative overflow-hidden flex items-center justify-center mt-8 sm:mt-12">
@@ -44,6 +56,7 @@ export const BookingForm = () => {
                                     <input 
                                         type="text" 
                                         placeholder="Example Name" 
+                                        maxLength={100}
                                         id="name" value={formData.name} 
                                         onChange={(e) => {setFormData({...formData, name: e.target.value})}} 
                                         required
@@ -51,6 +64,24 @@ export const BookingForm = () => {
                                         className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
                                 </div>
                             </div>
+
+                            <div className="space-y-1.5 sm:space-y-2">
+                                <label className="booking_form_label" htmlFor="phone">Phone</label>
+                                <div className="relative group">
+                                    <LuPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-coffee-500 group-focus-within:text-primary transition-colors w-4 h-4 sm:w-5 sm:h-5"/>
+                                    <input
+                                        type="tel"
+                                        placeholder="Phone number"
+                                        id="phone"
+                                        value={formData.phone}
+                                        onChange={(e) => {setFormData({...formData, phone: e.target.value})}}
+                                        required
+                                        maxLength={30}
+                                        autoComplete="tel"
+                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
+                                </div>
+                            </div>
+
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5 sm:space-y-2">
                                     <label className="booking_form_label" htmlFor="date">Date</label>
@@ -59,6 +90,7 @@ export const BookingForm = () => {
                                         <input 
                                             type="date" 
                                             value={formData.date}
+                                            min={today()}
                                             id="date"
                                             onChange={(e) => {setFormData({...formData, date: e.target.value})}}
                                             required
@@ -67,36 +99,47 @@ export const BookingForm = () => {
                                 </div>
                                 <div className="space-y-1.5 sm:space-y-2">
                                     <label className="booking_form_label" htmlFor="guests">Guests</label>
-                                    <select 
-                                        onChange={(e) => {setFormData({...formData, guests: e.target.value})}} 
-                                        value={formData.guests}
+                                    <select
+                                        onChange={(e) => {setFormData({...formData, guestCount: Number(e.target.value)})}}
+                                        value={formData.guestCount}
                                         className="w-full bg-white/40 border border-white/30 rounded-xl py-4 px-4 text-coffee-900 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all cursor-pointer"
                                         id="guests"
                                     >
-                                        <option>1 Person</option>
-                                        <option>2 People</option>
-                                        <option>3 People</option>
-                                        <option>4 People</option>
-                                        <option>5+ People</option>
+                                        {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                                            <option key={n} value={n}>{n} {n === 1 ? "Person" : "People"}</option>
+                                        ))}
                                     </select>
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label className="booking_form_label" htmlFor="time">Preferred Time</label>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3" id="time">
-                                    {["09:00 AM","01:00 PM","06:00 PM"].map((item, index) => {
+                                    {TIMES.map((item) => {
                                         return (
-                                            <Button 
-                                                content={item} 
-                                                className={formData.time === item ? "mdRound_dark_btn-time" : "mdRound_light_btn-time"}  
-                                                onClick={() => {setFormData({...formData, time: item});}}
+                                            <Button
+                                                content={item.label}
+                                                className={formData.time === item.value ? "mdRound_dark_btn-time" : "mdRound_light_btn-time"}
+                                                onClick={() => {setFormData({...formData, time: item.value});}}
                                                 type="button"
-                                                key={index}
+                                                key={item.value}
                                             />
                                         );
                                     })}
                                 </div>
                             </div>
+
+                            <div className="space-y-1.5 sm:space-y-2">
+                                <label className="booking_form_label" htmlFor="note">Note (optional)</label>
+                                <textarea
+                                    id="note"
+                                    placeholder="Allergies, a high chair, a birthday..."
+                                    value={formData.note}
+                                    onChange={(e) => {setFormData({...formData, note: e.target.value})}}
+                                    maxLength={500}
+                                    rows={2}
+                                    className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3 px-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-400/70 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all resize-none"/>
+                            </div>
+                            
                             <Button 
                                 content="Confirm Reservation"
                                 className="mdRound_dark_btn-bigSize"
@@ -112,7 +155,7 @@ export const BookingForm = () => {
                                 <h3 className="text-lgTxt sm:text-smTtl font-serif font-bold text-coffee-900 mb-2">Table Reserved!</h3>
                                 <p className="text-coffee-800/70 text-smTxt sm:text-base">Confirmation sent to your email.</p>
                             </div>
-                            <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {setFormData({name: "", date: "", guests: "2 People", time: "09:00 AM"}); setIsFormVisible(true);}}/>
+                            <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {setFormData(emptyForm); setIsFormVisible(true);}}/>
                         </div>
                         
                     </div>
