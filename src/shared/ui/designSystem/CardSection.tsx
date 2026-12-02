@@ -10,7 +10,6 @@ import staffSrc from "../../../assets/images/staffs/Lisa.avif";
 import mapSrc from "../../../assets/images/Screenshot_1.png";
 import cartSrc from "../../../assets/images/products/breakfast (1).avif";
 import { productsStore } from "../../../store/productsStore";
-import { imageSrc } from "../../../api/client";
 import customerSrc from "../../../assets/images/customers/customer (1).avif";
 
 import { ContactCard } from "../card/ContactCard";
@@ -24,7 +23,7 @@ export const CardSection = () => {
             <h2 className="text-mdTtl mb-5 text-coffee-900">Cards</h2>
             <div className="flex flex-wrap bg-beige p-8 rounded-2xl">
                 <div className="ds_section_content">
-                    {product && <ProductCard id={product.id} name={product.name} description={product.description} price={product.price} img={imageSrc(product.imageUrl)} rating={product.rating}/>}
+                    {product && <ProductCard id={product.id} name={product.name} description={product.description} price={product.price} img={product.imageUrl} rating={product.rating}/>}
                 </div>
                 <div className="ds_section_content">
                     <AmbienceCard src={cafeSrc} />

@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ProductCard } from "../card/ProductCard";
 import { Button } from "../buttons/Button";
 import { productsStore } from "../../../store/productsStore";
-import { imageSrc } from "../../../api/client";
 import { ProductsStatus } from "../product/ProductsStatus";
 
 export const TopSellingSection = () => {
@@ -22,7 +21,7 @@ export const TopSellingSection = () => {
                     {products.map((item) => {
                         if (item.rating >= 4.9) {
                             return (
-                                <ProductCard key={item.id} id={item.id} name={item.name} description={item.description} price={item.price} img={imageSrc(item.imageUrl)} rating={item.rating}/>
+                                <ProductCard key={item.id} id={item.id} name={item.name} description={item.description} price={item.price} img={item.imageUrl} rating={item.rating}/>
                             );
                         }
                     })}

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { productsStore } from "../../../store/productsStore";
-import { imageSrc } from "../../../api/client";
 import { ProductsStatus } from "./ProductsStatus";
 import { Button } from "../buttons/Button";
 import { ProductCard } from "../card/ProductCard";
@@ -45,7 +44,7 @@ export const ProductSection = () => {
                     {products.map((item) => {
                         if (actCategory === "All" || actCategory === item.category)
                         return (
-                            <ProductCard id={item.id} name={item.name} description={item.description} price={item.price} img={imageSrc(item.imageUrl)} rating={item.rating} key={item.id} />
+                            <ProductCard id={item.id} name={item.name} description={item.description} price={item.price} img={item.imageUrl} rating={item.rating} key={item.id} />
                         );
                     })}
                 </div>
