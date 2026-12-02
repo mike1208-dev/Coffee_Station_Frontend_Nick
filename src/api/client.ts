@@ -44,4 +44,6 @@ export const api = {
     }),
 };
 
-export const imageSrc = (imageUrl: string) => `${API_URL}${imageUrl}`;
+// The API sends paths like "/images/coffee-1.avif". The backend does not serve
+// files, so the pictures live in this app's public/images folder instead.
+export const imageSrc = (imageUrl: string) => imageUrl;
