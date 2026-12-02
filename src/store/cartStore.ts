@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { productsStore } from "./productsStore";
-import { imageSrc } from "../api/client";
 
 // The backend accepts at most 20 of one product per order.
 const MAX_PER_PRODUCT = 20;
@@ -66,7 +65,7 @@ export const cartStore = create<cartStoreType>((set, get) => ({
             totalNum: state.totalNum + 1,
             cartProducts: [
                 ...state.cartProducts,
-                { id: product.id, name: product.name, price: product.price, image: imageSrc(product.imageUrl), amount: 1 },
+                { id: product.id, name: product.name, price: product.price, image: product.imageUrl, amount: 1 },
             ],
         }));
     },

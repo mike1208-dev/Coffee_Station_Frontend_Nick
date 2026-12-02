@@ -43,5 +43,3 @@ export const api = {
       body: JSON.stringify(data),
     }),
 };
-
-export const imageSrc = (imageUrl: string) => `${API_URL}${imageUrl}`;
