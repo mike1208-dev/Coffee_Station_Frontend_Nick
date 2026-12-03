@@ -4,6 +4,7 @@ import { CartCard } from "./card/CartCard";
 import { cartStore } from "../../store/cartStore";
 import { CheckoutForm } from "./CheckoutForm";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean, setIsCartOpen: (value: boolean) => void}) => {
 
@@ -11,6 +12,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
     const totalPrice = cartStore((state) => state.totalPrice);
     const lastOrder = orderStore((state) => state.lastOrder);
     const resetOrder = orderStore((state) => state.reset);
+    const navigate = useNavigate();
     // Show the success view only while the cart is still empty after the order.
     const showSuccess = lastOrder !== null && cartProducts.length === 0;
     useEffect(() => {
@@ -50,7 +52,16 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
                 <div className={`h-full flex flex-col items-center justify-center text-center text-coffee-800/60 ${cartProducts.length || showSuccess ? "hidden" : ""}`}>
                     <LuShoppingBag className="mb-4 opacity-50 text-mdTtl"/>
                     <p className="mdTxt">Your cart is empty</p>
-                    <button className="mt-4 text-primary font-bold hover:underline">Browse Menu</button>
+                    <button
+                        type="button"
+                        className="mt-4 text-primary font-bold hover:underline"
+                        onClick={() => {
+                            setIsCartOpen(false);
+                            navigate("/menu");
+                        }}
+                    >
+                        Browse Menu
+                    </button>
                 </div>
             </div>
 
