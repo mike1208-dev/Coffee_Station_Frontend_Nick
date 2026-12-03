@@ -1,8 +1,6 @@
 import { LuMapPin, LuPhone, LuMail  } from "react-icons/lu";
 import { ContactCard } from "../card/ContactCard";
-
-import src from "../../../assets/images/Screenshot_1.png";
-import { ImageCard } from "../card/ImageCard";
+import { cafeInfo } from "../../data/cafeInfo";
 
 export const GetInTouchSection = () => {
     return (
@@ -16,11 +14,10 @@ export const GetInTouchSection = () => {
                     <p className="text-coffee-800/70 max-w-2xl mx-auto font-medium text-mdTxt sm:text-bgTxt leading-relaxed">Whether you have a question about our beans or just want to share your coffee experience, we're here to listen.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10 mb-16 sm:mb-20">
-                    <ContactCard title="Visit Us" content="PDPM IIITDM JABALPUR, Chandeli" icon={LuMapPin} />
-                    <ContactCard title="Call Us" content="+91 9999999999 Mon-Sun: 7am - 8pm" icon={LuPhone} />
-                    <ContactCard title="Email Us" content="hello@coffeestation.com Support 24/7" icon={LuMail} />
+                    <ContactCard title="Visit Us" content={`${cafeInfo.street}\n${cafeInfo.city}`} icon={LuMapPin} />
+                    <ContactCard title="Call Us" content={`${cafeInfo.phone}\n${cafeInfo.hours}`} icon={LuPhone} />
+                    <ContactCard title="Email Us" content={cafeInfo.email} icon={LuMail} />
                 </div>
-                <ImageCard src={src} divStyle="map_image_card" imgStyle="map_image_card-img"/>
             </div>
         </section>
     );

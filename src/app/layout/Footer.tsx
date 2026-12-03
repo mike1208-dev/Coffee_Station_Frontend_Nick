@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { LuInstagram, LuFacebook, LuTwitter } from "react-icons/lu";
 import { Button } from "../../shared/ui/buttons/Button";
 import { navItems } from "../../shared/data/navItems";
+import { cafeInfo } from "../../shared/data/cafeInfo";
 
 const links = [LuInstagram, LuFacebook, LuTwitter];
 
@@ -47,11 +48,15 @@ export const Footer = () => {
                         <ul className="space-y-4 text-coffee-100/70 font-medium">
                             <li className="flex items-start gap-3">
                                 <span className="text-terracotta mt-1">•</span>
-                                <span>PDPM IIITDM JABALPUR <br/> M.P, India</span>
+                                <span>{cafeInfo.street} <br/> {cafeInfo.city}</span>
                             </li>
                             <li className="flex items-start gap-3">
                                 <span className="text-terracotta mt-1">•</span>
-                                <span>hello@coffeestation.com <br /> +91 9999999999</span>
+                                <span>{cafeInfo.email} <br/> {cafeInfo.phone}</span>
+                            </li>
+                            <li className="flex items-start gap-3">
+                                <span className="text-terracotta mt-1">•</span>
+                                <span>{cafeInfo.hours}</span>
                             </li>
                         </ul>
                     </div>

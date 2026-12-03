@@ -7,11 +7,10 @@ import { FiMapPin } from "react-icons/fi";
 import cafeSrc from "../../../assets/images/ambience/ambience (1).avif";
 import aboutSrc from "../../../assets/images/photo-1495474472287-4d71bcdd2085.avif";
 import staffSrc from "../../../assets/images/staffs/Lisa.avif";
-import mapSrc from "../../../assets/images/Screenshot_1.png";
 import cartSrc from "../../../assets/images/products/breakfast (1).avif";
 import { productsStore } from "../../../store/productsStore";
 import customerSrc from "../../../assets/images/customers/customer (1).avif";
-
+import { cafeInfo } from "../../data/cafeInfo";
 import { ContactCard } from "../card/ContactCard";
 import { CartCard } from "../card/CartCard";
 import { AmbienceCard } from "../card/AmbienceCard";
@@ -29,7 +28,7 @@ export const CardSection = () => {
                     <AmbienceCard src={cafeSrc} />
                 </div>
                 <div className="ds_section_content">
-                    <ContactCard title="Visit Us" content="PDPM IIITDM JABALPUR, Chandeli" icon={FiMapPin} />
+                    <ContactCard title="Visit Us" content={`${cafeInfo.street}\n${cafeInfo.city}`} icon={FiMapPin} />
                 </div>
                 <div className="ds_section_content">
                     <CustomerCard name="Rajesh" job="Freelance Designer" content="The atmosphere is unmatched. I get my best work done here with a latte in hand. The new design is stunning." avatar={customerSrc} />
@@ -42,9 +41,6 @@ export const CardSection = () => {
                 </div>
                 <div className="ds_section_content">
                     <ImageCard src={staffSrc} divStyle="staff_image_card" imgStyle="staff_image_card-img"/>
-                </div>
-                <div className="ds_section_content">
-                    <ImageCard src={mapSrc} divStyle="map_image_card" imgStyle="map_image_card-img"/>
                 </div>
                 
             </div>

@@ -109,13 +109,6 @@ body {
         @apply w-full h-full object-cover transform hover:scale-110 transition-transform duration-700
     }
     
-    .map_image_card {
-        @apply relative p-4 rounded-[32px] sm:rounded-card shadow-2xl border border-white/40 overflow-hidden
-    }
-    .map_image_card-img {
-        @apply w-full h-full object-cover rounded-[24px] sm:rounded-card-lg
-    }
-
     .booking_form_label {
         @apply text-sm1Txt sm:text-smTxt font-bold text-coffee-900 uppercase tracking-wide ml-2
     }
