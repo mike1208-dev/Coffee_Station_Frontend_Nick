@@ -1,4 +1,4 @@
-import type { ZodType } from "zod";
+import { z, type ZodType } from "zod";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -12,7 +12,8 @@ export class ApiError extends Error {
   }
 }
 
-type ErrorBody = { error?: { message?: string } } | null;
+// The shape of our API's error answers: { error: { message } }.
+const ErrorBodySchema = z.object({ error: z.object({ message: z.string() }) });
 
 const request = async <T>(path: string, schema: ZodType<T>, init?: RequestInit): Promise<T> => {
   let res: Response;
@@ -26,8 +27,8 @@ const request = async <T>(path: string, schema: ZodType<T>, init?: RequestInit):
   const body: unknown = await res.json().catch(() => null);
 
   if (!res.ok) {
-    const message = (body as ErrorBody)?.error?.message;
-    throw new ApiError(message ?? "Something went wrong", res.status);
+    const parsed = ErrorBodySchema.safeParse(body);
+    throw new ApiError(parsed.success ? parsed.data.error.message : "Something went wrong", res.status);
   }
   // Check the shape: an unexpected answer becomes an error message, not a crash.
   const result = schema.safeParse(body);
