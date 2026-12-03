@@ -6,6 +6,7 @@ import { Menu } from "../../pages/Menu";
 import { About } from "../../pages/About";
 import { Contact } from "../../pages/Contact";
 import { Reserve } from "../../pages/Reserve";
+import { NotFound } from "../../pages/NotFound";
 
 export const Router = () => {
     return (
@@ -19,6 +20,7 @@ export const Router = () => {
                         <Route path="/about" element={<About/>}/>
                         <Route path="/contact" element={<Contact/>}/>
                         <Route path="/reserve" element={<Reserve/>}/>
+                        <Route path="*" element={<NotFound/>}/>
                     </Route>
                 </Routes>
             </BrowserRouter>
