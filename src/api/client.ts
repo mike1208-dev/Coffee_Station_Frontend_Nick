@@ -33,6 +33,7 @@ const request = async <T>(path: string, schema: ZodType<T>, init?: RequestInit):
   // Check the shape: an unexpected answer becomes an error message, not a crash.
   const result = schema.safeParse(body);
   if (!result.success) {
+    console.error(`Unexpected answer from ${path}:`, result.error.issues);
     throw new ApiError("The server sent an unexpected answer. Please try again later.", res.status);
   }
   return result.data;
