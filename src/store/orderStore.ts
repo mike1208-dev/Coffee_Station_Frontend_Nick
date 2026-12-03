@@ -1,12 +1,15 @@
 import { create } from "zustand";
 import { api } from "../api/client";
 import { cartStore } from "./cartStore";
+import { z } from "zod";
 
 // Only the response fields the UI shows.
-export interface PlacedOrder {
-    orderNumber: string;
-    totalPrice: number;
-}
+const PlacedOrderSchema = z.object({
+    orderNumber: z.string(),
+    totalPrice: z.number(),
+});
+
+export type PlacedOrder = z.infer<typeof PlacedOrderSchema>;
 
 type orderStoreType = {
     isSubmitting: boolean;
@@ -33,7 +36,7 @@ export const orderStore = create<orderStoreType>((set, get) => ({
 
         set({ isSubmitting: true, error: null });
         try {
-            const order = await api.post<PlacedOrder>("/api/orders", { customerName, phone, items });
+            const order = await api.post("/api/orders", { customerName, phone, items }, PlacedOrderSchema);
             cartStore.getState().clearCart();
             set({
                 lastOrder: { orderNumber: order.orderNumber, totalPrice: order.totalPrice },
