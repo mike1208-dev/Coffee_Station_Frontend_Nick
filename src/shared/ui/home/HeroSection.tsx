@@ -90,7 +90,7 @@ export const HeroSection = () => {
                             <span className="text-lgTxt">🔥</span>
                             <div>
                                 <p className="text-sm2Txt font-bold text-coffee-800 uppercase tracking-wider">Top Pick</p>
-                                <p className="font-bold text-coffee-900">Hazelnut Latte</p>
+                                <p className="font-bold text-coffee-900">Chai Latte</p>
                             </div>
                         </div>
                     </motion.div>
