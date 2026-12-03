@@ -3,6 +3,7 @@ import { bookingStore, type BookingTime } from "../../../store/bookingStore";
 import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
 import { useEffect, useState } from "react";
+import { cafeInfo } from "../../data/cafeInfo";
 
 // The value goes to the backend, the label is what the customer sees.
 const TIMES: { value: BookingTime; label: string }[] = [
@@ -49,7 +50,7 @@ export const BookingForm = () => {
                             </p>
                             <div>
                                 <p className="text-sm1Txt sm:text-smTxt text-coffee-600 uppercase font-bold tracking-wider">Opening Hours</p>
-                                <p className="text-smTxt sm:text-base">Mon - Sun: 7am - 9pm</p>
+                                <p className="text-smTxt sm:text-base">{cafeInfo.hours}</p>
                             </div>
                         </div>
                     </div>
