@@ -1,7 +1,9 @@
 import { create } from "zustand";
 import { api } from "../api/client";
+import { z } from "zod";
 
-export type BookingTime = "Morning" | "Afternoon" | "Evening";
+const BookingTimeSchema = z.enum(["Morning", "Afternoon", "Evening"]);
+export type BookingTime = z.infer<typeof BookingTimeSchema>;
 
 // What the form sends. The names match the backend exactly.
 export interface BookingInput {
@@ -14,12 +16,14 @@ export interface BookingInput {
 }
 
 // Only the response fields the success view shows.
-export interface SavedBooking {
-    name: string;
-    date: string; // "2026-12-05T00:00:00.000Z"
-    time: BookingTime;
-    guestCount: number;
-}
+const SavedBookingSchema = z.object({
+    name: z.string(),
+    date: z.string(), // "2026-12-05T00:00:00.000Z"
+    time: BookingTimeSchema,
+    guestCount: z.number(),
+});
+
+export type SavedBooking = z.infer<typeof SavedBookingSchema>;
 
 type bookingStoreType = {
     isSubmitting: boolean;
@@ -40,7 +44,7 @@ export const bookingStore = create<bookingStoreType>((set, get) => ({
 
         set({ isSubmitting: true, error: null });
         try {
-            const booking = await api.post<SavedBooking>("/api/bookings", input);
+            const booking = await api.post("/api/bookings", input, SavedBookingSchema);
             set({ savedBooking: booking, isSubmitting: false });
         } catch (err) {
             // The form keeps its values, so the customer can fix them and try again.

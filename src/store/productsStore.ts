@@ -1,15 +1,18 @@
 import { create } from "zustand";
 import { api } from "../api/client.ts";
+import { z } from "zod";
 
-export interface Product {
-    id: string;
-    name: string;
-    category: "Coffee" | "Tea" | "Desserts" | "Breakfast" | "Combos";
-    description: string;
-    price: number;
-    imageUrl: string;
-    rating: number;
-}
+const ProductSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    category: z.enum(["Coffee", "Tea", "Desserts", "Breakfast", "Combos"]),
+    description: z.string(),
+    price: z.number(),
+    imageUrl: z.string(),
+    rating: z.number(),
+});
+
+export type Product = z.infer<typeof ProductSchema>;
 
 type productsStoreType = {
     products: Product[];
@@ -29,7 +32,7 @@ export const productsStore = create<productsStoreType>((set, get) => ({
 
         set({ isLoading: true, error: null });
         try {
-            const products = await api.get<Product[]>("/api/products");
+            const products = await api.get("/api/products", z.array(ProductSchema));
             set({ products, isLoading: false });
         } catch (err) {
             const message = err instanceof Error ? err.message : "Something went wrong";

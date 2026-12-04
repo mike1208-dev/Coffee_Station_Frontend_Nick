@@ -1,3 +1,5 @@
+import { z, type ZodType } from "zod";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 // An error the UI can show: the server's message plus the HTTP status (0 = no connection).
@@ -10,9 +12,10 @@ export class ApiError extends Error {
   }
 }
 
-type ErrorBody = { error?: { message?: string } } | null;
+// The shape of our API's error answers: { error: { message } }.
+const ErrorBodySchema = z.object({ error: z.object({ message: z.string() }) });
 
-const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
+const request = async <T>(path: string, schema: ZodType<T>, init?: RequestInit): Promise<T> => {
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, init);
@@ -24,20 +27,22 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
   const body: unknown = await res.json().catch(() => null);
 
   if (!res.ok) {
-    const message = (body as ErrorBody)?.error?.message;
-    throw new ApiError(message ?? "Something went wrong", res.status);
+    const parsed = ErrorBodySchema.safeParse(body);
+    throw new ApiError(parsed.success ? parsed.data.error.message : "Something went wrong", res.status);
   }
-  // A "200 OK" without JSON is not our API (for example a wrong VITE_API_URL).
-  if (body === null) {
-    throw new ApiError("Something went wrong", res.status);
+  // Check the shape: an unexpected answer becomes an error message, not a crash.
+  const result = schema.safeParse(body);
+  if (!result.success) {
+    console.error(`Unexpected answer from ${path}:`, result.error.issues);
+    throw new ApiError("The server sent an unexpected answer. Please try again later.", res.status);
   }
-  return body as T;
+  return result.data;
 };
 
 export const api = {
-  get: <T>(path: string) => request<T>(path),
-  post: <T>(path: string, data: unknown) =>
-    request<T>(path, {
+  get: <T>(path: string, schema: ZodType<T>) => request(path, schema),
+  post: <T>(path: string, data: unknown, schema: ZodType<T>) =>
+    request(path, schema, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
