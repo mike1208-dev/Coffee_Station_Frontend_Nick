@@ -3,10 +3,13 @@ import { api } from "../api/client.ts";
 import { z } from "zod";
 import { getErrorMessage } from "../shared/lib/getErrorMessage";
 
+// The menu categories, in the order the tabs show them.
+export const CATEGORIES = ["Coffee", "Tea", "Breakfast", "Desserts", "Combos"] as const;
+
 const ProductSchema = z.object({
     id: z.string(),
     name: z.string(),
-    category: z.enum(["Coffee", "Tea", "Desserts", "Breakfast", "Combos"]),
+    category: z.enum(CATEGORIES),
     description: z.string(),
     price: z.number(),
     imageUrl: z.string(),

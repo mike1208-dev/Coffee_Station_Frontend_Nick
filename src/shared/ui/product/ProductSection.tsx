@@ -1,16 +1,18 @@
 import { useState } from "react";
-import { productsStore } from "../../../store/productsStore";
+import { CATEGORIES, productsStore, type Product } from "../../../store/productsStore";
 import { ProductsStatus } from "./ProductsStatus";
 import { Button } from "../buttons/Button";
 import { ProductCard } from "../card/ProductCard";
 
+type CategoryTab = "All" | Product["category"];
+const CATEGORY_TABS: CategoryTab[] = ["All", ...CATEGORIES];
+
 export const ProductSection = () => {
-    
+
     const products = productsStore((state) => state.products);
-    const [actCategory, setActCategory] = useState("All");
-    const category = ["All", "Coffee", "Tea", "Breakfast", "Desserts", "Combos"];
-   
-    const handleCategory = (item: string) => {
+    const [actCategory, setActCategory] = useState<CategoryTab>("All");
+
+    const handleCategory = (item: CategoryTab) => {
         setActCategory(item);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -24,7 +26,7 @@ export const ProductSection = () => {
                 </div>
                 <div className="sticky top-24 sm:top-28 z-30 mb-8 sm:mb-12 flex justify-center">
                     <div className="px-1.5 py-1.5 rounded-3xl sm:rounded-full flex flex-wrap justify-center gap-1 sm:gap-2 shadow-lg max-w-full backdrop-blur-2xl bg-white/40">
-                        {category.map((item) => {
+                        {CATEGORY_TABS.map((item) => {
                             
                             return (
                                 <Button 
