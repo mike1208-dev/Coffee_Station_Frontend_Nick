@@ -1,7 +1,7 @@
 import { LuShoppingBag, LuX, LuCheck } from "react-icons/lu";
 import { orderStore } from "../../store/orderStore";
 import { CartCard } from "./card/CartCard";
-import { cartStore } from "../../store/cartStore";
+import { cartStore, selectTotalPrice } from "../../store/cartStore";
 import { CheckoutForm } from "./CheckoutForm";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean, setIsCartOpen: (value: boolean) => void}) => {
 
     const cartProducts = cartStore((state) => state.cartProducts);
-    const totalPrice = cartStore((state) => state.totalPrice);
+    const totalPrice = cartStore(selectTotalPrice);
     const lastOrder = orderStore((state) => state.lastOrder);
     const resetOrder = orderStore((state) => state.reset);
     const navigate = useNavigate();
@@ -32,9 +32,9 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
-                {cartProducts.map((item, index) => {
+                {cartProducts.map((item) => {
                     return (
-                        <CartCard id={item.id} img={item.image} name={item.name} price={item.price} amount={item.amount} key={index}/>
+                        <CartCard id={item.id} img={item.image} name={item.name} price={item.price} amount={item.amount} key={item.id}/>
                     );
                 })}
 
