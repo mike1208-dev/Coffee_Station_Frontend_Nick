@@ -14,8 +14,6 @@ interface cartProductsType {
 
 type cartStoreType = {
     cartProducts: cartProductsType[];
-    totalPrice: number;
-    totalNum: number;
     addToCart: (id : string) => void;
     increase: (id: string, x: number) => void;
     removeItem: (id: string) => void;
@@ -25,10 +23,6 @@ type cartStoreType = {
 export const cartStore = create<cartStoreType>((set, get) => ({
 
     cartProducts: [],
-
-    totalPrice: 0,
-
-    totalNum: 0,
 
     increase: (id, x) => {
         const item = get().cartProducts.find((p) => p.id === id);
@@ -41,8 +35,6 @@ export const cartStore = create<cartStoreType>((set, get) => ({
         }
 
         set((state) => ({
-            totalPrice: state.totalPrice + x * item.price,
-            totalNum: state.totalNum + x,
             cartProducts: state.cartProducts.map((p) => {
                 return p.id === id ? { ...p, amount: p.amount + x } : p
             }
@@ -61,8 +53,6 @@ export const cartStore = create<cartStoreType>((set, get) => ({
         }
 
         set((state) => ({
-            totalPrice: state.totalPrice + product.price,
-            totalNum: state.totalNum + 1,
             cartProducts: [
                 ...state.cartProducts,
                 { id: product.id, name: product.name, price: product.price, image: product.imageUrl, amount: 1 },
@@ -71,17 +61,20 @@ export const cartStore = create<cartStoreType>((set, get) => ({
     },
 
     removeItem: (id) => {
-        const product = get().cartProducts.find((p) => p.id === id);
-        if (!product) return;
-
         set((state) => ({
-            totalPrice: state.totalPrice - product.price * product.amount,
-            totalNum: state.totalNum - product.amount,
             cartProducts: state.cartProducts.filter((p) => p.id !== id),
         }));
     },
 
     clearCart: () => {
-        set({ cartProducts: [], totalPrice: 0, totalNum: 0 });
+        set({ cartProducts: [] });
     },
 }));
+
+// Totals are calculated from the items every time, so they can never get out of sync.
+// Prices are added in cents, because decimals like 0.1 + 0.2 are not exact in JavaScript.
+export const selectTotalPrice = (state: cartStoreType) =>
+    state.cartProducts.reduce((sum, p) => sum + Math.round(p.price * 100) * p.amount, 0) / 100;
+
+export const selectTotalNum = (state: cartStoreType) =>
+    state.cartProducts.reduce((sum, p) => sum + p.amount, 0);

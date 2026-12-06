@@ -2,14 +2,14 @@ import { LuCoffee, LuShoppingBag, LuMenu, LuX } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../../shared/ui/buttons/Button";
 import { CartNumBadge } from "../../shared/ui/badges/CartNumBadge";
-import { cartStore } from "../../store/cartStore";
+import { cartStore, selectTotalNum } from "../../store/cartStore";
 import { HamburgerBtn } from "./buttons/HamburgerBtn";
 import { navItems } from "../data/navItems";
 
 export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenuOpen} : {isCartOpen : boolean, isDropMenuOpen : boolean, setIsCartOpen: (value: boolean) => void, setIsDropMenuOpen: (value: boolean) => void}) => {
 
     const location = useLocation();
-    const totalNum = cartStore((state) => state.totalNum);
+    const totalNum = cartStore(selectTotalNum);
 
     return (
         <nav className="fixed top-4 z-50 left-1/2 w-[94%] sm:w-[90%] max-w-5xl py-2 px-4 md:px-10 rounded-[28px] border border-white/20 shadow-2xl backdrop-blur-xl  bg-white/40 transition-all duration-500 ease-in-out flex items-center justify-between -translate-x-1/2">
