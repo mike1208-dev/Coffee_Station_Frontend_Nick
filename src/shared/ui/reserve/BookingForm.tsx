@@ -4,6 +4,7 @@ import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { cafeInfo } from "../../data/cafeInfo";
+import { MAX_GUESTS, NAME_MAX_LENGTH, NOTE_MAX_LENGTH, PHONE_MAX_LENGTH } from "../../data/formLimits";
 
 // The value goes to the backend, the label is what the customer sees.
 const TIMES: { value: BookingTime; label: string }[] = [
@@ -74,23 +75,23 @@ export const BookingForm = () => {
                             <div className="space-y-1.5 sm:space-y-2">
                                 <label className="booking_form_label" htmlFor="name">Name</label>
                                 <div className="relative group">
-                                    <LuUser className="absolute left-4 top-1/2 -translate-y-1/2 text-coffee-500 group-focus-within:text-primary transition-colors w-4 h-4 sm:w-5 sm:h-5"/>
+                                    <LuUser className="form_icon"/>
                                     <input 
                                         type="text" 
                                         placeholder="Example Name" 
-                                        maxLength={100}
+                                        maxLength={NAME_MAX_LENGTH}
                                         id="name" value={formData.name} 
                                         onChange={(e) => {setFormData({...formData, name: e.target.value})}} 
                                         required
                                         autoComplete="off"
-                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
+                                        className="form_input form_input-icon"/>
                                 </div>
                             </div>
 
                             <div className="space-y-1.5 sm:space-y-2">
                                 <label className="booking_form_label" htmlFor="phone">Phone</label>
                                 <div className="relative group">
-                                    <LuPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-coffee-500 group-focus-within:text-primary transition-colors w-4 h-4 sm:w-5 sm:h-5"/>
+                                    <LuPhone className="form_icon"/>
                                     <input
                                         type="tel"
                                         placeholder="Phone number"
@@ -98,9 +99,9 @@ export const BookingForm = () => {
                                         value={formData.phone}
                                         onChange={(e) => {setFormData({...formData, phone: e.target.value})}}
                                         required
-                                        maxLength={30}
+                                        maxLength={PHONE_MAX_LENGTH}
                                         autoComplete="tel"
-                                        className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
+                                        className="form_input form_input-icon"/>
                                 </div>
                             </div>
 
@@ -108,7 +109,7 @@ export const BookingForm = () => {
                                 <div className="space-y-1.5 sm:space-y-2">
                                     <label className="booking_form_label" htmlFor="date">Date</label>
                                     <div className="relative group">
-                                        <LuCalendar className="absolute left-4 top-1/2 -translate-y-1/2 text-coffee-500 group-focus-within:text-primary transition-colors w-4 h-4 sm:w-5 sm:h-5" />
+                                        <LuCalendar className="form_icon" />
                                         <input 
                                             type="date" 
                                             value={formData.date}
@@ -116,7 +117,7 @@ export const BookingForm = () => {
                                             id="date"
                                             onChange={(e) => {setFormData({...formData, date: e.target.value})}}
                                             required
-                                            className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base text-coffee-900 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all"/>
+                                            className="form_input form_input-icon"/>
                                     </div>
                                 </div>
                                 <div className="space-y-1.5 sm:space-y-2">
@@ -124,10 +125,10 @@ export const BookingForm = () => {
                                     <select
                                         onChange={(e) => {setFormData({...formData, guestCount: Number(e.target.value)})}}
                                         value={formData.guestCount}
-                                        className="w-full bg-white/40 border border-white/30 rounded-xl py-4 px-4 text-coffee-900 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all cursor-pointer"
+                                        className="form_input py-4 px-4 cursor-pointer"
                                         id="guests"
                                     >
-                                        {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                                        {Array.from({ length: MAX_GUESTS }, (_, i) => i + 1).map((n) => (
                                             <option key={n} value={n}>{n} {n === 1 ? "Person" : "People"}</option>
                                         ))}
                                     </select>
@@ -157,9 +158,9 @@ export const BookingForm = () => {
                                     placeholder="Allergies, a high chair, a birthday..."
                                     value={formData.note}
                                     onChange={(e) => {setFormData({...formData, note: e.target.value})}}
-                                    maxLength={500}
+                                    maxLength={NOTE_MAX_LENGTH}
                                     rows={2}
-                                    className="w-full bg-white/40 border-1 border-white/30 rounded-xl py-3 px-4 text-smTxt sm:text-base text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all resize-none"/>
+                                    className="form_input py-3 px-4 text-smTxt sm:text-base resize-none"/>
                             </div>
 
                             {error && <p className="text-terracotta text-smTxt font-medium">{error}</p>}

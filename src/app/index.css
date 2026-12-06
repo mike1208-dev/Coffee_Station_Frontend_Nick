@@ -112,4 +112,13 @@ body {
     .booking_form_label {
         @apply text-sm1Txt sm:text-smTxt font-bold text-coffee-900 uppercase tracking-wide ml-2
     }
+    .form_input {
+        @apply w-full bg-white/40 border border-white/30 rounded-xl text-coffee-900 placeholder:text-coffee-800 focus:bg-white/70 focus:ring-2 focus:ring-primary focus:outline-none transition-all
+    }
+    .form_input-icon {
+        @apply py-3.5 sm:py-4 pl-10 sm:pl-12 pr-4 text-smTxt sm:text-base
+    }
+    .form_icon {
+        @apply absolute left-4 top-1/2 -translate-y-1/2 text-coffee-500 group-focus-within:text-primary transition-colors w-4 h-4 sm:w-5 sm:h-5
+    }
 }
