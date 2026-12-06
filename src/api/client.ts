@@ -1,4 +1,5 @@
 import { z, type ZodType } from "zod";
+import { DEFAULT_ERROR_MESSAGE } from "../shared/lib/getErrorMessage";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -28,7 +29,7 @@ const request = async <T>(path: string, schema: ZodType<T>, init?: RequestInit):
 
   if (!res.ok) {
     const parsed = ErrorBodySchema.safeParse(body);
-    throw new ApiError(parsed.success ? parsed.data.error.message : "Something went wrong", res.status);
+    throw new ApiError(parsed.success ? parsed.data.error.message : DEFAULT_ERROR_MESSAGE, res.status);
   }
   // Check the shape: an unexpected answer becomes an error message, not a crash.
   const result = schema.safeParse(body);

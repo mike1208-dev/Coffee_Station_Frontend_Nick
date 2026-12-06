@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { api } from "../api/client";
 import { z } from "zod";
+import { getErrorMessage } from "../shared/lib/getErrorMessage";
 
 const BookingTimeSchema = z.enum(["Morning", "Afternoon", "Evening"]);
 export type BookingTime = z.infer<typeof BookingTimeSchema>;
@@ -48,7 +49,7 @@ export const bookingStore = create<bookingStoreType>((set, get) => ({
             set({ savedBooking: booking, isSubmitting: false });
         } catch (err) {
             // The form keeps its values, so the customer can fix them and try again.
-            const message = err instanceof Error ? err.message : "Something went wrong";
+            const message = getErrorMessage(err);
             set({ error: message, isSubmitting: false });
         }
     },

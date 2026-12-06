@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { api } from "../api/client";
 import { cartStore } from "./cartStore";
 import { z } from "zod";
+import { getErrorMessage } from "../shared/lib/getErrorMessage";
 
 // Only the response fields the UI shows.
 const PlacedOrderSchema = z.object({
@@ -44,7 +45,7 @@ export const orderStore = create<orderStoreType>((set, get) => ({
             });
         } catch (err) {
             // Keep the cart so the customer can try again.
-            const message = err instanceof Error ? err.message : "Something went wrong";
+            const message = getErrorMessage(err);
             set({ error: message, isSubmitting: false });
         }
     },

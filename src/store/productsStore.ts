@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { api } from "../api/client.ts";
 import { z } from "zod";
+import { getErrorMessage } from "../shared/lib/getErrorMessage";
 
 const ProductSchema = z.object({
     id: z.string(),
@@ -35,7 +36,7 @@ export const productsStore = create<productsStoreType>((set, get) => ({
             const products = await api.get("/api/products", z.array(ProductSchema));
             set({ products, isLoading: false });
         } catch (err) {
-            const message = err instanceof Error ? err.message : "Something went wrong";
+            const message = getErrorMessage(err);
             set({ error: message, isLoading: false });
         }
     },
