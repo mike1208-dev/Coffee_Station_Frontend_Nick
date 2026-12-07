@@ -30,9 +30,12 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                 })}
             </div>
             <div className="flex items-center gap-2 md:gap-4 z-20">
-                <button 
+                <button
+                    type="button"
                     className="relative p-2.5 text-bgTxt text-coffee-900 hover:bg-white/20 rounded-2xl transition-all duration-300 group"
                     onClick={() => {setIsCartOpen(!isCartOpen)}}
+                    aria-label={`${isCartOpen ? "Close" : "Open"} cart (${totalNum} items)`}
+                    aria-expanded={isCartOpen}
                 >
                     <LuShoppingBag />
                     <CartNumBadge num={totalNum} />

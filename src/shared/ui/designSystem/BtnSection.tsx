@@ -76,12 +76,12 @@ export const BtnSection = () => {
                 {/*<--------------------- Circle Buttons ----------------------->*/}
 
                 <div className="ds_section_content">
-                    <CtrlBtn icon={FaPlus} className="circle_dark_ctrl_btn"/>
+                    <CtrlBtn icon={FaPlus} className="circle_dark_ctrl_btn" ariaLabel="Add one"/>
                     <p>circle_dark_ctrl_btn</p>
                 </div>
 
                 <div className="ds_section_content">
-                    <CtrlBtn icon={FaMinus} className="circle_light_ctrl_btn"/>
+                    <CtrlBtn icon={FaMinus} className="circle_light_ctrl_btn" ariaLabel="Remove one"/>
                     <p>circle_light_ctrl_btn</p>
                 </div>
 

@@ -26,7 +26,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
                     <LuShoppingBag />
                     Your Order
                 </h2>
-                <button className="p-2 text-lgTxt hover:bg-white/20 rounded-full transition-colors" onClick={() => {setIsCartOpen(false)}}>
+                <button type="button" className="p-2 text-lgTxt hover:bg-white/20 rounded-full transition-colors" aria-label="Close cart" onClick={() => {setIsCartOpen(false)}}>
                     <LuX />
                 </button>
             </div>
