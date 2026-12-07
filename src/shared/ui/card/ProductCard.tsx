@@ -4,6 +4,7 @@ import { GoStarFill } from "react-icons/go";
 import { IconButton } from "../buttons/IconButton";
 import { FaPlus } from "react-icons/fa6";
 import { cartStore } from "../../../store/cartStore";
+import { formatPrice } from "../../lib/formatPrice";
 
 export const ProductCard = ({id, name, description, price, img, rating} : {id: string, name: string, description: string, price: number, img: string, rating: number}) => {
 
@@ -14,7 +15,7 @@ export const ProductCard = ({id, name, description, price, img, rating} : {id: s
             <div className="relative h-56 overflow-hidden">
                 <img src={img} alt={name} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"/>
                 <Badge content="BEST SELLER" className={`bestSeller_badge absolute top-4 left-4 ${rating < 4.9 ? "hidden" : ""}`}/>
-                <Badge content={`$${price}`} className="product_price absolute top-4 right-4 "/>
+                <Badge content={formatPrice(price)} className="product_price absolute top-4 right-4 "/>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             </div>
             <div className="p-6 flex flex-col justify-between">

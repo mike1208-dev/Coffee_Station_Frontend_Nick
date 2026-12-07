@@ -5,6 +5,7 @@ import { cartStore, selectTotalPrice } from "../../store/cartStore";
 import { CheckoutForm } from "./CheckoutForm";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { formatPrice } from "../lib/formatPrice";
 
 export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean, setIsCartOpen: (value: boolean) => void}) => {
 
@@ -45,7 +46,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
                         </div>
                         <h3 className="text-lgTxt font-serif font-bold text-coffee-900">Order placed!</h3>
                         <p className="text-coffee-800">Order number: <span className="font-bold">{lastOrder.orderNumber}</span></p>
-                        <p className="text-coffee-800">Total: <span className="font-bold">${lastOrder.totalPrice.toFixed(2)}</span></p>
+                        <p className="text-coffee-800">Total: <span className="font-bold">{formatPrice(lastOrder.totalPrice)}</span></p>
                     </div>
                 )}
 
@@ -68,7 +69,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
             <div className={`p-6 border-1 border-white/10 bg-white/5 backdrop-blur-md ${cartProducts.length ? "" : "hidden"}`}>
                 <div className="flex justify-between items-center mb-6 text-xl font-bold text-coffee-900">
                     <span>Total</span>
-                    <span>${totalPrice.toFixed(2)}</span>
+                    <span>{formatPrice(totalPrice)}</span>
                 </div>
                 <CheckoutForm />
             </div>
