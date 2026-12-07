@@ -24,7 +24,8 @@ export default {
         'soft-coffee': '#8a6b55',
         cream: '#F4F1EA',
         beige: '#E6DCCF',
-        terracotta: '#D1603D',
+        terracotta: '#A84224',
+        'terracotta-light': '#F0A486', // terracotta text on dark backgrounds
         "light-bd": '#e8af9e'
       },
       fontFamily: {
