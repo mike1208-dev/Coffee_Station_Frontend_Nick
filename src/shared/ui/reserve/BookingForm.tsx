@@ -39,10 +39,10 @@ export const BookingForm = () => {
                     <div className="relative p-8 sm:p-12 flex flex-col justify-between overflow-hidden bg-coffee-900/5">
                         <div className="relative z-10">
                             <IconBadge content="Premium Experience" className="flRound_light_badge-icon" icon={LuSparkles}/>
-                            <h2 className="text-smTtl sm:text-Ttl md:text-mdTtl lg:text-bgTtl font-serif font-bold text-coffee-900 leading-tight mb-3 sm:mb-4">
+                            <h1 className="text-smTtl sm:text-Ttl md:text-mdTtl lg:text-bgTtl font-serif font-bold text-coffee-900 leading-tight mb-3 sm:mb-4">
                                 Reserve Your <br />
                                 <span className="text-primary italic">Moment</span>
-                            </h2>
+                            </h1>
                             <p className="sm:text-mdTxt text-coffee-800/80 max-w-sm sm:max-w-md pb-6">Secure the best spot in the house. Whether for a quiet coffee or a lively brunch, we're ready for you.</p>
                         </div>
                         <div className="flex items-center gap-3 sm:gap-4 text-coffee-900 font-medium bg-white/30 p-3 sm:p-4 rounded-xl sm:rounded-2xl backdrop-blur-sm border border-white/10">

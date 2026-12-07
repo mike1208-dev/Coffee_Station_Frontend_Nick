@@ -14,7 +14,7 @@ export const StaffSection = () => {
                 {staffs.map((item) => {
                     return (
                         <div className="text-center group" key={item.name}>
-                            <ImageCard src={item.avatar} divStyle="staff_image_card" imgStyle="staff_image_card-img"/>
+                            <ImageCard src={item.avatar} alt={`Portrait of ${item.name}`} divStyle="staff_image_card" imgStyle="staff_image_card-img"/>
                             <h3 className="text-bgTxt sm:text-lgTxt font-bold text-coffee-900 mb-1">{item.name}</h3>
                             <p className="text-terracotta font-bold uppercase tracking-widest text-sm1Txt">{item.position}</p>
                         </div>
