@@ -3,6 +3,7 @@ import { FaPlus } from "react-icons/fa6";
 import { FaMinus } from "react-icons/fa6";
 import { CtrlBtn } from "../buttons/CtrlBtn";
 import { cartStore } from "../../../store/cartStore";
+import { formatPrice } from "../../lib/formatPrice";
 
 export const CartCard = ({id, img, name, price, amount} : {id: string, img: string, name: string, price: number, amount: number}) => {
 
@@ -15,7 +16,7 @@ export const CartCard = ({id, img, name, price, amount} : {id: string, img: stri
                 <img className="w-20 h-20 rounded-lg object-cover" src={img} alt={name} />
                 <div>
                     <h4 className="font-bold text-coffee-900">{name}</h4>
-                    <p className="text-coffee-900 font-bold">${price}</p>
+                    <p className="text-coffee-900 font-bold">{formatPrice(price)}</p>
                     <div className="flex items-center gap-3 mt-2">
                         <CtrlBtn icon={FaMinus} className="circle_light_ctrl_btn" onClick={() => {increase(id, -1)}}/>
                         <p>{amount}</p>
