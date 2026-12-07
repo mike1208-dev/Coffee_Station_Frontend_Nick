@@ -55,7 +55,7 @@ export const Footer = () => {
                         </Link>
                     </div>
                 </div>
-                <div className="pt-6 sm:pt-8 border-t border-white/10 text-center text-sm1Txt sm:text-smTxt text-coffee-100/60">
+                <div className="pt-6 sm:pt-8 border-t border-white/10 text-center text-sm1Txt sm:text-smTxt text-coffee-100/40">
                     <p>© 2026 Coffee'station. All rights reserved.</p>
                 </div>
             </div>
