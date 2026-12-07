@@ -30,7 +30,7 @@ body {
         @apply p-2.5 bg-coffee-900 text-white rounded-xl focus:outline-none transition-transform active:scale-90 text-bgTxt
     }
     .mdRound_dark_btn-bigSize {
-        @apply w-full py-3.5 sm:py-4 bg-coffee-900 text-terracotta rounded-xl font-bold sm:text-mdTxt hover:bg-black hover:shadow-xl transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed mt-2
+        @apply w-full py-3.5 sm:py-4 bg-coffee-900 text-terracotta-light rounded-xl font-bold sm:text-mdTxt hover:bg-black hover:shadow-xl transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed mt-2
     }
     .mdRound_light_icon_btn-hoverDark {
         @apply w-full bg-coffee-900/5 py-3.5 text-coffee-900 transition duration-300 flex items-center justify-center font-bold rounded-2xl hover:bg-coffee-900 hover:text-white
