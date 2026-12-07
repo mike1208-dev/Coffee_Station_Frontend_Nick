@@ -34,13 +34,13 @@ export const CardSection = () => {
                     <CustomerCard name="Rajesh" job="Freelance Designer" content="The atmosphere is unmatched. I get my best work done here with a latte in hand. The new design is stunning." avatar={customerSrc} />
                 </div>
                 <div className="ds_section_content">
-                    <ImageCard src={aboutSrc} divStyle="about_image_card" imgStyle="about_image_card-img"/>
+                    <ImageCard src={aboutSrc} alt="Three friends toasting with two lattes and an iced coffee" divStyle="about_image_card" imgStyle="about_image_card-img"/>
                 </div>
                 <div className="ds_section_content">
                     <CartCard id="d1" name="Berry Croissant" price={3.80} amount={3} img={cartSrc} />
                 </div>
                 <div className="ds_section_content">
-                    <ImageCard src={staffSrc} divStyle="staff_image_card" imgStyle="staff_image_card-img"/>
+                    <ImageCard src={staffSrc} alt="Portrait of Lisa" divStyle="staff_image_card" imgStyle="staff_image_card-img"/>
                 </div>
                 
             </div>

@@ -30,15 +30,18 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                 })}
             </div>
             <div className="flex items-center gap-2 md:gap-4 z-20">
-                <button 
+                <button
+                    type="button"
                     className="relative p-2.5 text-bgTxt text-coffee-900 hover:bg-white/20 rounded-2xl transition-all duration-300 group"
                     onClick={() => {setIsCartOpen(!isCartOpen)}}
+                    aria-label={`${isCartOpen ? "Close" : "Open"} cart (${totalNum} ${totalNum === 1 ? "item" : "items"})`}
+                    aria-expanded={isCartOpen}
                 >
                     <LuShoppingBag />
                     <CartNumBadge num={totalNum} />
                 </button>
-                <Link to="/reserve">
-                    <Button content="Reserve" className="mdRound_dark_btn hidden md:block"/>
+                <Link to="/reserve" className="hidden md:block">
+                    <Button content="Reserve" className="mdRound_dark_btn block"/>
                 </Link>
                 <HamburgerBtn
                     icon={isDropMenuOpen ? LuX : LuMenu}

@@ -13,7 +13,7 @@ export const StorySection = () => {
                 <p className="text-mdTxt sm:text-bgTxt text-coffee-800/70 max-w-2xl mx-auto font-medium leading-relaxed">From a solitary bean to a shared sanctuary. We've been crafting moments of comfort and connection since our first pour.</p>
             </div>
             <div className="grid lg:grid-cols-2 gap-10 sm:gap-16 items-center mb-20 sm:mb-32">
-                <ImageCard src={src} divStyle="about_image_card" imgStyle="about_image_card-img"/>
+                <ImageCard src={src} alt="Three friends toasting with two lattes and an iced coffee" divStyle="about_image_card" imgStyle="about_image_card-img"/>
                 <div className="space-y-6 sm:space-y-8">
                     <Badge content="Established 2026" className="inline-flex items-center gap-3 px-4 py-2 bg-terracotta text-white rounded-full text-sm1Txt font-bold uppercase tracking-widest w-fit"/>
                     <h2 className="text-smTtl sm:text-Ttl font-bold text-coffee-900 font-serif leading-tight">

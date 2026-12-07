@@ -18,13 +18,13 @@ export const CartCard = ({id, img, name, price, amount} : {id: string, img: stri
                     <h4 className="font-bold text-coffee-900">{name}</h4>
                     <p className="text-coffee-900 font-bold">{formatPrice(price)}</p>
                     <div className="flex items-center gap-3 mt-2">
-                        <CtrlBtn icon={FaMinus} className="circle_light_ctrl_btn" onClick={() => {increase(id, -1)}}/>
+                        <CtrlBtn icon={FaMinus} className="circle_light_ctrl_btn" ariaLabel={`Remove one ${name}`} onClick={() => {increase(id, -1)}}/>
                         <p>{amount}</p>
-                        <CtrlBtn icon={FaPlus} className="circle_dark_ctrl_btn" onClick={() => {increase(id, 1);}}/>
+                        <CtrlBtn icon={FaPlus} className="circle_dark_ctrl_btn" ariaLabel={`Add one ${name}`} onClick={() => {increase(id, 1);}}/>
                     </div>
                 </div>
             </div>
-            <button className="p-2 text-terracotta hover:bg-cream rounded-full transition-colors text-bgTxt" onClick={() => {removeItem(id)}}><IoCloseOutline /></button>
+            <button type="button" className="p-2 text-terracotta hover:bg-cream rounded-full transition-colors text-bgTxt" aria-label={`Remove ${name} from the cart`} onClick={() => {removeItem(id)}}><IoCloseOutline /></button>
         </div>
     );
 }

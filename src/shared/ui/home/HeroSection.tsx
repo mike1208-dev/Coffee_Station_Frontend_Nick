@@ -84,7 +84,7 @@ export const HeroSection = () => {
                         />
 
                         <div className="w-[180px] sm:w-[260px] md:w-[260px] h-[180px] sm:h-[260px] md:h-[260px] relative rounded-full overflow-hidden border-4 border-white/20 shadow-2xl">
-                            <img src={heroSrc} alt="heroImg" className="w-full h-full object-cover"/>
+                            <img src={heroSrc} alt="A cup of chai latte" className="w-full h-full object-cover"/>
                         </div>
                         <div className="absolute top-4 sm:top-10 md:top-20 -right-2 sm:-right-4 glass px-3 sm:px-4 md:px-6 py-1.5 sm:py-2 md:py-3 rounded-xl sm:rounded-2xl flex items-center gap-2 md:gap-3 shadow-lg z-20 cursor-pointer backdrop-blur-lg">
                             <span className="text-lgTxt">🔥</span>
