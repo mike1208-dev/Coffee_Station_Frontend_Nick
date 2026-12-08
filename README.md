@@ -1,12 +1,12 @@
 # ☕ Coffee Station — Frontend
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 
 A coffee shop web app: customers can browse the menu, order drinks and food, and book a table.
-This is the frontend client — the API it talks to lives in the [backend repo](https://github.com/mike1208-dev/Coffee_Station_Backend_Nick1).
+This is the frontend client — the API it talks to lives in the [backend repo](https://github.com/mike1208-dev/Coffee_Station_Backend).
 
 **🔗 Live site: [coffee-station-nick.pages.dev](https://coffee-station-nick.pages.dev/)**
 
@@ -57,4 +57,8 @@ npm run dev
 
 ## 🖼️ Product images
 
-Product images live in `public/images`. To add a new product, drop its image file there and reference its path from the product's `imageUrl`.
+Product images live in `public/images`. To add a new product:
+
+1. Put its image file in `public/images`.
+2. In the backend repo, add the product to `prisma/seed.ts` with `imageUrl: "/images/your-file.avif"`.
+3. The seed only fills an empty table. For your local database: `npx prisma migrate reset` (this deletes your local data), then `npx prisma db seed`.
