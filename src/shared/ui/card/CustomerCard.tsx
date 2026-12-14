@@ -11,7 +11,7 @@ export const CustomerCard = ({name, job, content, avatar} : {name: string, job: 
                 <img className="w-[50px] h-[50px] mr-4 rounded-full object-cover border-2 border-white/50"
                     src={avatar} alt={name} />
                 <div>
-                    <h5 className="font-bold text-coffee-900">{name}</h5>
+                    <h3 className="font-bold text-coffee-900">{name}</h3>
                     <p className=" text-sm2Txt text-coffee-700 uppercase tracking-wide font-semibold">{job}</p>
                 </div>
             </div>

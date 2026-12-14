@@ -9,14 +9,14 @@ export const Footer = () => {
             <div className="container mx-auto px-6 relative z-10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12 lg:gap-8 mb-12 sm:mb-16">
                     <div>
-                        <h3 className="text-smTtl font-bold font-serif text-white flex items-center gap-2">
+                        <h2 className="text-smTtl font-bold font-serif text-white flex items-center gap-2">
                             Coffee
                             <span className="text-coffee-400">'station</span>
-                        </h3>
+                        </h2>
                         <p className="text-coffee-200/60 leading-relaxed font-medium max-w-xs mt-6">Elevating your daily ritual with handcrafted excellence.</p>
                     </div>
                     <div>
-                        <h4 className="text-sm1Txt font-bold uppercase tracking-[0.2em] mb-8 text-coffee-400">Navigation</h4>
+                        <h3 className="text-sm1Txt font-bold uppercase tracking-[0.2em] mb-8 text-coffee-400">Navigation</h3>
                         <ul className="space-y-4">
                             {navItems.map((item, index) => {
                                 return (
@@ -31,7 +31,7 @@ export const Footer = () => {
                         </ul>
                     </div>
                     <div>
-                        <h4 className="text-sm1Txt font-bold uppercase tracking-[0.2em] mb-8 text-coffee-400">OUR SPACE</h4>
+                        <h3 className="text-sm1Txt font-bold uppercase tracking-[0.2em] mb-8 text-coffee-400">OUR SPACE</h3>
                         <ul className="space-y-4 text-coffee-100/70 font-medium">
                             <li className="flex items-start gap-3">
                                 <span className="text-terracotta mt-1">•</span>
@@ -48,7 +48,7 @@ export const Footer = () => {
                         </ul>
                     </div>
                     <div>
-                        <h4 className="text-sm1Txt font-bold uppercase tracking-[0.2em] mb-8 text-coffee-400">Reserve</h4>
+                        <h3 className="text-sm1Txt font-bold uppercase tracking-[0.2em] mb-8 text-coffee-400">Reserve</h3>
                         <p className="text-coffee-100/60 text-smTxt mb-6 font-medium">Planning a visit? Book your table online.</p>
                         <Link to="/reserve" className="mdRound_light_btn-search inline-block">
                             Book a Table
