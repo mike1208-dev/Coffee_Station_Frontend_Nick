@@ -13,6 +13,8 @@ export const GetInTouchSection = () => {
                     </h1>
                     <p className="text-coffee-800/70 max-w-2xl mx-auto font-medium text-mdTxt sm:text-bgTxt leading-relaxed">Whether you have a question about our beans or just want to share your coffee experience, we're here to listen.</p>
                 </div>
+                {/* Hidden heading: the card titles below are h3, so screen readers need an h2 here. */}
+                <h2 className="sr-only">Ways to reach us</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10 mb-16 sm:mb-20">
                     <ContactCard title="Visit Us" content={`${cafeInfo.street}\n${cafeInfo.city}`} icon={LuMapPin} />
                     <ContactCard title="Call Us" content={`${cafeInfo.phone}\n${cafeInfo.hours}`} icon={LuPhone} />

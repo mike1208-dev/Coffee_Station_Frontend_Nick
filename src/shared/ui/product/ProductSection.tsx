@@ -42,6 +42,8 @@ export const ProductSection = () => {
 
                  <ProductsStatus />
 
+                {/* Hidden heading: the product names below are h3, so screen readers need an h2 here. */}
+                <h2 className="sr-only">Menu items</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-8 min-h-[50vh]">
                     {products.map((item) => {
                         if (actCategory === "All" || actCategory === item.category)

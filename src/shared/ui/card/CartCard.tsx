@@ -15,7 +15,7 @@ export const CartCard = ({id, img, name, price, amount} : {id: string, img: stri
             <div className="flex gap-5">
                 <img className="w-20 h-20 rounded-lg object-cover" src={img} alt={name} />
                 <div>
-                    <h4 className="font-bold text-coffee-900">{name}</h4>
+                    <h3 className="font-bold text-coffee-900">{name}</h3>
                     <p className="text-coffee-900 font-bold">{formatPrice(price)}</p>
                     <div className="flex items-center gap-3 mt-2">
                         <CtrlBtn icon={FaMinus} className="circle_light_ctrl_btn" ariaLabel={`Remove one ${name}`} onClick={() => {increase(id, -1)}}/>
