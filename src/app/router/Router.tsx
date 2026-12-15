@@ -1,10 +1,12 @@
 import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Home } from "../../pages/Home";
 import { Layout } from "../layout/Layout";
 
-// Each page is its own file, downloaded only when the page is opened.
+// Home stays in the main script: most visits start there, so it shows
+// without a second download. Its two sliders load on their own (see Home.tsx).
+// Every other page is its own file, downloaded only when the page is opened.
 // Our pages use named exports, so each import picks its export as the default.
-const Home = lazy(() => import("../../pages/Home").then((m) => ({ default: m.Home })));
 const Menu = lazy(() => import("../../pages/Menu").then((m) => ({ default: m.Menu })));
 const About = lazy(() => import("../../pages/About").then((m) => ({ default: m.About })));
 const Contact = lazy(() => import("../../pages/Contact").then((m) => ({ default: m.Contact })));
