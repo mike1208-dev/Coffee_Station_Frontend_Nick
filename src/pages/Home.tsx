@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { ErrorBoundary } from "../app/ErrorBoundary";
 import { CTASection } from "../shared/ui/home/CTASection";
 import { HeroSection } from "../shared/ui/home/HeroSection";
 import { TopSellingSection } from "../shared/ui/home/TopSellingSection";
@@ -14,10 +15,17 @@ export const Home = () => {
             <div className="pb-20">
                 <HeroSection />
                 <TopSellingSection />
-                <Suspense fallback={null}>
-                    <AmbienceSection />
-                    <CommunityLoveSection />
-                </Suspense>
+                {/* If a slider file cannot load, only that slider is missing. */}
+                <ErrorBoundary fallback={null}>
+                    <Suspense fallback={null}>
+                        <AmbienceSection />
+                    </Suspense>
+                </ErrorBoundary>
+                <ErrorBoundary fallback={null}>
+                    <Suspense fallback={null}>
+                        <CommunityLoveSection />
+                    </Suspense>
+                </ErrorBoundary>
                 <CTASection />
             </div>
         </main>
