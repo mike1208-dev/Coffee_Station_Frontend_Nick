@@ -13,7 +13,7 @@ export const CartCard = ({id, img, name, price, amount} : {id: string, img: stri
     return (
         <div className="backdrop-blur-ml bg-white/30 p-4 rounded-xl flex gap-4 justify-between items-center">
             <div className="flex gap-5">
-                <img className="w-20 h-20 rounded-lg object-cover" src={img} alt={name} />
+                <img className="w-20 h-20 rounded-lg object-cover" src={img} alt={name} loading="lazy" />
                 <div>
                     <h3 className="font-bold text-coffee-900">{name}</h3>
                     <p className="text-coffee-900 font-bold">{formatPrice(price)}</p>
