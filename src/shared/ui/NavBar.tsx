@@ -7,10 +7,12 @@ import { HamburgerBtn } from "./buttons/HamburgerBtn";
 import { navItems } from "../data/navItems";
 import { authStore } from "../../store/authStore";
 import { LOGIN_PATH, loginLinkState } from "../lib/loginLinkState";
+import { LOGIN_ENABLED } from "../../api/authApi";
 
 // Icon only, like the cart: the bar has no room for more text. Below 1024 px
 // (phones and tablets) the drop menu shows these instead.
-// Nothing shows while we ask the server who is logged in.
+// While we ask the server who is logged in, the icon keeps its place but is
+// invisible (and can't be clicked), so the cart doesn't jump when the answer comes.
 const AUTH_ICON_CLASS = "hidden lg:block p-2.5 text-bgTxt text-coffee-900 hover:bg-white/20 rounded-2xl transition-all duration-300";
 
 export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenuOpen} : {isCartOpen : boolean, isDropMenuOpen : boolean, setIsCartOpen: (value: boolean) => void, setIsDropMenuOpen: (value: boolean) => void}) => {
@@ -20,6 +22,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
     const user = authStore((state) => state.user);
     const isCheckingSession = authStore((state) => state.isCheckingSession);
     const logout = authStore((state) => state.logout);
+    const authIconClass = `${AUTH_ICON_CLASS} ${isCheckingSession ? "invisible" : ""}`;
 
     return (
         <nav className="fixed top-4 z-50 left-1/2 w-[94%] sm:w-[90%] max-w-5xl py-2 px-4 md:px-10 rounded-[28px] border border-white/20 shadow-2xl backdrop-blur-xl  bg-white/40 transition-all duration-500 ease-in-out flex items-center justify-between -translate-x-1/2">
@@ -50,11 +53,11 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     <LuShoppingBag />
                     <CartNumBadge num={totalNum} />
                 </button>
-                {!isCheckingSession && (user ? (
+                {LOGIN_ENABLED && (user ? (
                     <button
                         type="button"
                         onClick={() => {void logout();}}
-                        className={AUTH_ICON_CLASS}
+                        className={authIconClass}
                         aria-label={`Log out ${user.username}`}
                         title={`Log out ${user.username}`}
                     >
@@ -64,7 +67,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     <Link
                         to={LOGIN_PATH}
                         state={loginLinkState(location)}
-                        className={AUTH_ICON_CLASS}
+                        className={authIconClass}
                         aria-label="Log in"
                         title="Log in"
                     >

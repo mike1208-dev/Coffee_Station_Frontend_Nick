@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { navItems } from "../data/navItems";
 import { authStore } from "../../store/authStore";
 import { LOGIN_PATH, loginLinkState } from "../lib/loginLinkState";
+import { LOGIN_ENABLED } from "../../api/authApi";
 
 export const DropMenu = ({isDropMenuOpen, setIsDropMenuOpen} : {isDropMenuOpen : boolean, setIsDropMenuOpen: (value: boolean) => void}) => {
 
@@ -29,7 +30,7 @@ export const DropMenu = ({isDropMenuOpen, setIsDropMenuOpen} : {isDropMenuOpen :
             </div>
             <div className="w-full pt-6 border-t border-coffee-900/10 flex flex-col gap-4 text-center">
                 {/* Nothing while we ask the server who is logged in. */}
-                {!isCheckingSession && (user ? (
+                {LOGIN_ENABLED && !isCheckingSession && (user ? (
                     <p className="text-coffee-900">
                         Logged in as <span className="font-bold break-all">{user.username}</span>
                         {" · "}

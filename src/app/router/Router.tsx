@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Home } from "../../pages/Home";
 import { Layout } from "../layout/Layout";
+import { LOGIN_ENABLED } from "../../api/authApi";
 
 // Home stays in the main script: most visits start there, so it shows
 // without a second download. Its two sliders load on their own (see Home.tsx).
@@ -27,7 +28,7 @@ export const Router = () => {
                         <Route path="/about" element={<About/>}/>
                         <Route path="/contact" element={<Contact/>}/>
                         <Route path="/reserve" element={<Reserve/>}/>
-                        <Route path="/login" element={<Login/>}/>
+                        {LOGIN_ENABLED && <Route path="/login" element={<Login/>}/>}
                         <Route path="*" element={<NotFound/>}/>
                     </Route>
                 </Routes>

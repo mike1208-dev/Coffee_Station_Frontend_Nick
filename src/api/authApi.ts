@@ -12,17 +12,22 @@ export type AuthUser = z.infer<typeof AuthUserSchema>;
 
 // ---------------------------------------------------------------------------
 // FAKE LOGIN until #55 connects the real API (backend #46).
-// Pages and stores call only `authApi`, so #55 changes this file and nothing else.
+// Pages and stores call only `authApi`, so #55 changes this file (and drops LOGIN_ENABLED).
 // The fake users have no real data behind them: there is nothing to protect yet.
 // Try: admin / fake-password  or  customer / fake-password
 // ---------------------------------------------------------------------------
 
+// The live site is built from develop, so the fake login is on only with `npm run dev`.
+// #55 removes this flag together with the fake.
+export const LOGIN_ENABLED = import.meta.env.DEV;
+
 const FAKE_DELAY_MS = 500;
-const FAKE_PASSWORD = "fake-password";
-const FAKE_USERS: AuthUser[] = [
+const FAKE_PASSWORD = LOGIN_ENABLED ? "fake-password" : null;
+// Empty in the live build, so nobody can log in there even by typing /login.
+const FAKE_USERS: AuthUser[] = LOGIN_ENABLED ? [
     { id: "fake-admin", username: "admin", role: "Admin" },
     { id: "fake-customer", username: "customer", role: "Customer" },
-];
+] : [];
 
 // Plays the part of the login cookie. It's lost on reload; the real cookie (#55) is not.
 let fakeSessionUser: AuthUser | null = null;

@@ -110,7 +110,7 @@ export const Login = () => {
                         />
                     </form>
 
-                    <p className="mt-6 text-smTxt text-coffee-800/80 text-center">
+                    <p className="mt-6 text-smTxt text-coffee-900 text-center">
                         Forgot your password? Please call Coffee Station at{" "}
                         <a href={`tel:${cafeInfo.phone}`} className="font-bold text-coffee-900 underline whitespace-nowrap">{cafeInfo.phone}</a>.
                     </p>

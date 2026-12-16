@@ -17,7 +17,9 @@ type authStoreType = {
 
 export const authStore = create<authStoreType>((set, get) => ({
     user: null,
-    isCheckingSession: false,
+    // true from the start: Layout asks the server on load, and until it answers
+    // we don't know who is logged in.
+    isCheckingSession: true,
     isLoggingIn: false,
     error: null,
 
