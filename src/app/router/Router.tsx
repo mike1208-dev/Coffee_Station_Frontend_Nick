@@ -11,6 +11,7 @@ const Menu = lazy(() => import("../../pages/Menu").then((m) => ({ default: m.Men
 const About = lazy(() => import("../../pages/About").then((m) => ({ default: m.About })));
 const Contact = lazy(() => import("../../pages/Contact").then((m) => ({ default: m.Contact })));
 const Reserve = lazy(() => import("../../pages/Reserve").then((m) => ({ default: m.Reserve })));
+const Login = lazy(() => import("../../pages/Login").then((m) => ({ default: m.Login })));
 const DesignSystem = lazy(() => import("../../pages/DesignSystem").then((m) => ({ default: m.DesignSystem })));
 const NotFound = lazy(() => import("../../pages/NotFound").then((m) => ({ default: m.NotFound })));
 
@@ -26,6 +27,7 @@ export const Router = () => {
                         <Route path="/about" element={<About/>}/>
                         <Route path="/contact" element={<Contact/>}/>
                         <Route path="/reserve" element={<Reserve/>}/>
+                        <Route path="/login" element={<Login/>}/>
                         <Route path="*" element={<NotFound/>}/>
                     </Route>
                 </Routes>

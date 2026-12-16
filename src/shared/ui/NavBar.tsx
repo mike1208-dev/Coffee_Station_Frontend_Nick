@@ -1,15 +1,25 @@
-import { LuCoffee, LuShoppingBag, LuMenu, LuX } from "react-icons/lu";
+import { LuCoffee, LuShoppingBag, LuMenu, LuX, LuLogOut, LuUser } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../../shared/ui/buttons/Button";
 import { CartNumBadge } from "../../shared/ui/badges/CartNumBadge";
 import { cartStore, selectTotalNum } from "../../store/cartStore";
 import { HamburgerBtn } from "./buttons/HamburgerBtn";
 import { navItems } from "../data/navItems";
+import { authStore } from "../../store/authStore";
+import { LOGIN_PATH, loginLinkState } from "../lib/loginLinkState";
+
+// Icon only, like the cart: the bar has no room for more text. Below 1024 px
+// (phones and tablets) the drop menu shows these instead.
+// Nothing shows while we ask the server who is logged in.
+const AUTH_ICON_CLASS = "hidden lg:block p-2.5 text-bgTxt text-coffee-900 hover:bg-white/20 rounded-2xl transition-all duration-300";
 
 export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenuOpen} : {isCartOpen : boolean, isDropMenuOpen : boolean, setIsCartOpen: (value: boolean) => void, setIsDropMenuOpen: (value: boolean) => void}) => {
 
     const location = useLocation();
     const totalNum = cartStore(selectTotalNum);
+    const user = authStore((state) => state.user);
+    const isCheckingSession = authStore((state) => state.isCheckingSession);
+    const logout = authStore((state) => state.logout);
 
     return (
         <nav className="fixed top-4 z-50 left-1/2 w-[94%] sm:w-[90%] max-w-5xl py-2 px-4 md:px-10 rounded-[28px] border border-white/20 shadow-2xl backdrop-blur-xl  bg-white/40 transition-all duration-500 ease-in-out flex items-center justify-between -translate-x-1/2">
@@ -22,7 +32,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     <span className="text-coffee-600 font-normal italic">'station</span>
                 </span>
             </Link>
-            <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center md:gap-3 lg:gap-10">
+            <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center lg:gap-6 xl:gap-10">
                 {navItems.map((item) => {
                     return (
                         <Link to={item.path} key={item.path} className={item.path === location.pathname ? "nav_btn_header-act" : "nav_btn_header"}>{item.content}</Link>
@@ -40,12 +50,33 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     <LuShoppingBag />
                     <CartNumBadge num={totalNum} />
                 </button>
-                <Link to="/reserve" className="hidden md:block">
+                {!isCheckingSession && (user ? (
+                    <button
+                        type="button"
+                        onClick={() => {void logout();}}
+                        className={AUTH_ICON_CLASS}
+                        aria-label={`Log out ${user.username}`}
+                        title={`Log out ${user.username}`}
+                    >
+                        <LuLogOut aria-hidden="true" />
+                    </button>
+                ) : (
+                    <Link
+                        to={LOGIN_PATH}
+                        state={loginLinkState(location)}
+                        className={AUTH_ICON_CLASS}
+                        aria-label="Log in"
+                        title="Log in"
+                    >
+                        <LuUser aria-hidden="true" />
+                    </Link>
+                ))}
+                <Link to="/reserve" className="hidden lg:block">
                     <Button content="Reserve" className="mdRound_dark_btn block"/>
                 </Link>
                 <HamburgerBtn
                     icon={isDropMenuOpen ? LuX : LuMenu}
-                    className="mdRound_dark_btn-icon md:hidden"
+                    className="mdRound_dark_btn-icon lg:hidden"
                     onClick={() => {setIsDropMenuOpen(!isDropMenuOpen)}}
                     ariaLabel={isDropMenuOpen ? "Close menu" : "Open menu"}
                     ariaExpanded={isDropMenuOpen}
