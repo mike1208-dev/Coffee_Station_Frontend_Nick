@@ -22,7 +22,7 @@ export const Header = () => {
         return () => document.removeEventListener("keydown", closeOnEscape);
     }, [isCartOpen, isDropMenuOpen]);
 
-    const overlayClass = isCartOpen ? "" : isDropMenuOpen ? "md:hidden" : "hidden";
+    const overlayClass = isCartOpen ? "" : isDropMenuOpen ? "lg:hidden" : "hidden";
 
     return (
         <header>

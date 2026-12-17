@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Home } from "../../pages/Home";
 import { Layout } from "../layout/Layout";
+import { LOGIN_ENABLED } from "../../api/authApi";
 
 // Home stays in the main script: most visits start there, so it shows
 // without a second download. Its two sliders load on their own (see Home.tsx).
@@ -11,6 +12,7 @@ const Menu = lazy(() => import("../../pages/Menu").then((m) => ({ default: m.Men
 const About = lazy(() => import("../../pages/About").then((m) => ({ default: m.About })));
 const Contact = lazy(() => import("../../pages/Contact").then((m) => ({ default: m.Contact })));
 const Reserve = lazy(() => import("../../pages/Reserve").then((m) => ({ default: m.Reserve })));
+const Login = lazy(() => import("../../pages/Login").then((m) => ({ default: m.Login })));
 const DesignSystem = lazy(() => import("../../pages/DesignSystem").then((m) => ({ default: m.DesignSystem })));
 const NotFound = lazy(() => import("../../pages/NotFound").then((m) => ({ default: m.NotFound })));
 
@@ -26,6 +28,7 @@ export const Router = () => {
                         <Route path="/about" element={<About/>}/>
                         <Route path="/contact" element={<Contact/>}/>
                         <Route path="/reserve" element={<Reserve/>}/>
+                        {LOGIN_ENABLED && <Route path="/login" element={<Login/>}/>}
                         <Route path="*" element={<NotFound/>}/>
                     </Route>
                 </Routes>
