@@ -8,9 +8,11 @@ type authStoreType = {
     user: AuthUser | null;
     isCheckingSession: boolean;
     isLoggingIn: boolean;
+    isRegistering: boolean;
     error: string | null;
     checkSession: () => Promise<void>;
     login: (username: string, password: string) => Promise<AuthUser | null>;
+    register: (username: string, password: string, phone: string) => Promise<AuthUser | null>;
     logout: () => Promise<void>;
     clearError: () => void;
 };
@@ -21,6 +23,7 @@ export const authStore = create<authStoreType>((set, get) => ({
     // we don't know who is logged in.
     isCheckingSession: true,
     isLoggingIn: false,
+    isRegistering: false,
     error: null,
 
     // Asks the server once when the site opens, so a login survives a reload (#55).
@@ -48,6 +51,22 @@ export const authStore = create<authStoreType>((set, get) => ({
             return user;
         } catch (err) {
             set({ error: getErrorMessage(err), isLoggingIn: false });
+            return null;
+        }
+    },
+
+    // A new customer is logged in straight away. Returns the user; null when it failed.
+    register: async (username, password, phone) => {
+        // A second click while the first request runs does nothing.
+        if (get().isRegistering) return null;
+
+        set({ isRegistering: true, error: null });
+        try {
+            const user = await authApi.register(username, password, phone);
+            set({ user, isRegistering: false });
+            return user;
+        } catch (err) {
+            set({ error: getErrorMessage(err), isRegistering: false });
             return null;
         }
     },
