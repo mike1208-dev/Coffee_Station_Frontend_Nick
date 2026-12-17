@@ -13,10 +13,15 @@ type profileStoreType = {
     isSavingPhone: boolean;
     phoneError: string | null;
     isPhoneSaved: boolean;
+    isChangingPassword: boolean;
+    passwordError: string | null;
+    isPasswordChanged: boolean;
     isDeleting: boolean;
     deleteError: string | null;
     loadProfile: () => Promise<void>;
     updatePhone: (phone: string) => Promise<string | null>;
+    changePassword: (currentPassword: string, newPassword: string) => Promise<boolean>;
+    showPasswordError: (message: string) => void;
     deleteAccount: (password: string) => Promise<boolean>;
     clearMessages: () => void;
 };
@@ -36,6 +41,9 @@ export const profileStore = create<profileStoreType>((set, get) => ({
     isSavingPhone: false,
     phoneError: null,
     isPhoneSaved: false,
+    isChangingPassword: false,
+    passwordError: null,
+    isPasswordChanged: false,
     isDeleting: false,
     deleteError: null,
 
@@ -66,6 +74,27 @@ export const profileStore = create<profileStoreType>((set, get) => ({
         }
     },
 
+    // Returns true when the password changed, so the form can clear itself.
+    changePassword: async (currentPassword, newPassword) => {
+        if (get().isChangingPassword) return false;
+
+        set({ isChangingPassword: true, passwordError: null, isPasswordChanged: false });
+        try {
+            await profileApi.changePassword(currentPassword, newPassword);
+            set({ isChangingPassword: false, isPasswordChanged: true });
+            return true;
+        } catch (err) {
+            handleSessionEnded(err);
+            set({ passwordError: getErrorMessage(err), isChangingPassword: false });
+            return false;
+        }
+    },
+
+    // For a check the form makes itself before sending (the two new passwords differ).
+    showPasswordError: (message) => {
+        set({ passwordError: message, isPasswordChanged: false });
+    },
+
     // Returns true when the account is gone; the user is then logged out.
     deleteAccount: async (password) => {
         if (get().isDeleting) return false;
@@ -85,6 +114,6 @@ export const profileStore = create<profileStoreType>((set, get) => ({
 
     // Old messages must not greet the user next time they open the page.
     clearMessages: () => {
-        set({ loadError: null, phoneError: null, isPhoneSaved: false, deleteError: null });
+        set({ loadError: null, phoneError: null, isPhoneSaved: false, passwordError: null, isPasswordChanged: false, deleteError: null });
     },
 }));

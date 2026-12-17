@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ApiError } from "./client";
 import { endSession, getSessionAccount, removeAccount, waitLikeTheServer } from "./fakeAccounts";
-import { PHONE_MAX_LENGTH } from "../shared/data/formLimits";
+import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, PHONE_MAX_LENGTH } from "../shared/data/formLimits";
 
 // The profile as the server will send it (GET /api/users/me, backend #54): never a password.
 export const ProfileSchema = z.object({
@@ -25,6 +25,11 @@ export const PROFILE_ENABLED = import.meta.env.DEV;
 const PhoneSchema = z.string().trim()
     .min(1, "Phone is required")
     .max(PHONE_MAX_LENGTH, `Phone must be at most ${PHONE_MAX_LENGTH} characters`);
+
+// The same rules as register: 12-128 characters, not trimmed (backend #58).
+const NewPasswordSchema = z.string()
+    .min(PASSWORD_MIN_LENGTH, `New password must be at least ${PASSWORD_MIN_LENGTH} characters`)
+    .max(PASSWORD_MAX_LENGTH, `New password must be at most ${PASSWORD_MAX_LENGTH} characters`);
 
 // Like the real API: every call needs a login. 401 means "your session ended".
 const getLoggedInAccount = () => {
@@ -61,6 +66,27 @@ export const profileApi = {
         }
         account.phone = parsed.data;
         return toProfile(account);
+    },
+
+    // PATCH /api/users/me/password: the user stays logged in on this device.
+    // The real API also limits the tries; the fake doesn't.
+    changePassword: async (currentPassword: string, newPassword: string): Promise<void> => {
+        await waitLikeTheServer();
+        // Off in the live build; the bundler then drops the fake below.
+        if (!PROFILE_ENABLED) throw new ApiError("Profile is not available yet", 503);
+        const account = getLoggedInAccount();
+        // 400, not 401: the frontend treats 401 as "session ended" (backend #58).
+        if (currentPassword !== account.password) {
+            throw new ApiError("Current password is wrong", 400);
+        }
+        const parsed = NewPasswordSchema.safeParse(newPassword);
+        if (!parsed.success) {
+            throw new ApiError(parsed.error.issues[0].message, 400);
+        }
+        if (parsed.data === account.password) {
+            throw new ApiError("New password must be different from the current one", 400);
+        }
+        account.password = parsed.data;
     },
 
     // DELETE /api/users/me: needs the current password, and logs the user out.

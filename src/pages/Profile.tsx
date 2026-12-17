@@ -4,6 +4,7 @@ import { LuLock, LuPhone } from "react-icons/lu";
 import { authStore } from "../store/authStore";
 import { profileStore } from "../store/profileStore";
 import { Button } from "../shared/ui/buttons/Button";
+import { ChangePasswordForm } from "../shared/ui/profile/ChangePasswordForm";
 import { PASSWORD_MAX_LENGTH, PHONE_MAX_LENGTH } from "../shared/data/formLimits";
 import { LOGIN_PATH, PROFILE_PATH } from "../shared/lib/loginLinkState";
 
@@ -58,8 +59,9 @@ export const Profile = () => {
 
             {loadError && <p role="alert" className="text-terracotta text-smTxt font-medium">{loadError}</p>}
             {!ownProfile && !loadError && <p className="text-coffee-900">Loading...</p>}
-            {/* key: a fresh form (with the saved phone) for each profile. */}
-            {ownProfile && <PhoneForm key={ownProfile.id} savedPhone={ownProfile.phone} />}
+            {/* key: fresh forms for each profile. Siblings need different keys. */}
+            {ownProfile && <PhoneForm key={`phone-${ownProfile.id}`} savedPhone={ownProfile.phone} />}
+            {ownProfile && <ChangePasswordForm key={`password-${ownProfile.id}`} />}
 
             <button
                 type="button"
