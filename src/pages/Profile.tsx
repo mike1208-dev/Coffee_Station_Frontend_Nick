@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { LuLock, LuPhone } from "react-icons/lu";
 import { authStore } from "../store/authStore";
@@ -101,7 +101,9 @@ const PhoneForm = ({ savedPhone }: { savedPhone: string }) => {
             className="space-y-4"
             onSubmit={async (e) => {
                 e.preventDefault();
-                await updatePhone(phone);
+                const phoneAsSaved = await updatePhone(phone);
+                // Show the phone as it was saved (the server trims spaces).
+                if (phoneAsSaved !== null) setPhone(phoneAsSaved);
             }}
         >
             <div className="space-y-1.5 sm:space-y-2">
@@ -143,6 +145,15 @@ const DeleteAccount = ({ isAdmin, onBeforeDelete, onDeleteFailed }: { isAdmin: b
     const deleteError = profileStore((state) => state.deleteError);
     const clearMessages = profileStore((state) => state.clearMessages);
     const [isOpen, setIsOpen] = useState(false);
+    const openButtonRef = useRef<HTMLButtonElement>(null);
+    const wasOpen = useRef(false);
+
+    // After Cancel, the keyboard focus goes back to "Delete account..." instead of the
+    // top of the page. Not on the first render: opening the page must not move the focus.
+    useEffect(() => {
+        if (wasOpen.current && !isOpen) openButtonRef.current?.focus();
+        wasOpen.current = isOpen;
+    }, [isOpen]);
     const [password, setPassword] = useState("");
 
     return (
@@ -155,7 +166,7 @@ const DeleteAccount = ({ isAdmin, onBeforeDelete, onDeleteFailed }: { isAdmin: b
             </p>
 
             {!isAdmin && !isOpen && (
-                <button type="button" className="mdRound_light_icon_btn-hoverDark" onClick={() => setIsOpen(true)}>
+                <button ref={openButtonRef} type="button" className="mdRound_light_icon_btn-hoverDark" onClick={() => setIsOpen(true)}>
                     Delete account...
                 </button>
             )}

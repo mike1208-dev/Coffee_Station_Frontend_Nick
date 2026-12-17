@@ -16,7 +16,7 @@ type profileStoreType = {
     isDeleting: boolean;
     deleteError: string | null;
     loadProfile: () => Promise<void>;
-    updatePhone: (phone: string) => Promise<void>;
+    updatePhone: (phone: string) => Promise<string | null>;
     deleteAccount: (password: string) => Promise<boolean>;
     clearMessages: () => void;
 };
@@ -49,16 +49,20 @@ export const profileStore = create<profileStoreType>((set, get) => ({
         }
     },
 
+    // Returns the phone as the server saved it (trimmed), so the form can show that; null on error.
     updatePhone: async (phone) => {
         // A second click while the first request runs does nothing.
-        if (get().isSavingPhone) return;
+        if (get().isSavingPhone) return null;
 
         set({ isSavingPhone: true, phoneError: null, isPhoneSaved: false });
         try {
-            set({ profile: await profileApi.updatePhone(phone), isSavingPhone: false, isPhoneSaved: true });
+            const profile = await profileApi.updatePhone(phone);
+            set({ profile, isSavingPhone: false, isPhoneSaved: true });
+            return profile.phone;
         } catch (err) {
             handleSessionEnded(err);
             set({ phoneError: getErrorMessage(err), isSavingPhone: false });
+            return null;
         }
     },
 
