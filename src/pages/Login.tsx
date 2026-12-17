@@ -1,28 +1,14 @@
 import { useEffect, useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { LuLock, LuUser } from "react-icons/lu";
-import { z } from "zod";
-import type { AuthUser } from "../api/authApi";
 import { authStore } from "../store/authStore";
 import { Button } from "../shared/ui/buttons/Button";
 import { cafeInfo } from "../shared/data/cafeInfo";
 import { PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from "../shared/data/formLimits";
+import { getPathAfterLogin } from "../shared/lib/pathAfterLogin";
+import { loginLinkState, REGISTER_PATH } from "../shared/lib/loginLinkState";
 
-const ADMIN_PATH = "/admin";
 const ERROR_ID = "login-error";
-
-// Pages that send the user here pass { from: "/the/page" } in the link's state.
-const FromStateSchema = z.object({ from: z.string() });
-
-// Only a path on this site: "//other-site.com" would leave it.
-const isPathOnThisSite = (path: string) => path.startsWith("/") && !path.startsWith("//") && !path.startsWith("/\\");
-
-// The admin goes to the admin page; everyone else back to where they came from, else home.
-const getPathAfterLogin = (user: AuthUser, state: unknown) => {
-    if (user.role === "Admin") return ADMIN_PATH;
-    const parsed = FromStateSchema.safeParse(state);
-    return parsed.success && isPathOnThisSite(parsed.data.from) ? parsed.data.from : "/";
-};
 
 export const Login = () => {
     const location = useLocation();
@@ -39,7 +25,7 @@ export const Login = () => {
 
     // Logged in (just now, or already before opening this page): move on.
     if (user) {
-        return <Navigate to={getPathAfterLogin(user, location.state)} replace />;
+        return <Navigate to={getPathAfterLogin(user, location.state, "/")} replace />;
     }
 
     return (
@@ -111,6 +97,12 @@ export const Login = () => {
                     </form>
 
                     <p className="mt-6 text-smTxt text-coffee-900 text-center">
+                        New here?{" "}
+                        {/* Keeps the page the user came from, so register sends them back there too. */}
+                        <Link to={REGISTER_PATH} state={loginLinkState(location)} className="font-bold underline">Create an account</Link>
+                    </p>
+
+                    <p className="mt-3 text-smTxt text-coffee-900 text-center">
                         Forgot your password? Please call Coffee Station at{" "}
                         <a href={`tel:${cafeInfo.phone}`} className="font-bold text-coffee-900 underline whitespace-nowrap">{cafeInfo.phone}</a>.
                     </p>
