@@ -1,4 +1,4 @@
-import { LuCoffee, LuShoppingBag, LuMenu, LuX, LuLogOut, LuUser } from "react-icons/lu";
+import { LuCoffee, LuShoppingBag, LuMenu, LuX, LuLogOut, LuUser, LuCircleUser } from "react-icons/lu";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../../shared/ui/buttons/Button";
 import { CartNumBadge } from "../../shared/ui/badges/CartNumBadge";
@@ -6,11 +6,14 @@ import { cartStore, selectTotalNum } from "../../store/cartStore";
 import { HamburgerBtn } from "./buttons/HamburgerBtn";
 import { navItems } from "../data/navItems";
 import { authStore } from "../../store/authStore";
-import { LOGIN_PATH, loginLinkState } from "../lib/loginLinkState";
+import { LOGIN_PATH, PROFILE_PATH, loginLinkState } from "../lib/loginLinkState";
 import { LOGIN_ENABLED } from "../../api/authApi";
+import { PROFILE_ENABLED } from "../../api/profileApi";
 
 // Icon only, like the cart: the bar has no room for more text. Below 1024 px
 // (phones and tablets) the drop menu shows these instead.
+// Logged in, the icon opens the profile page (logout is there); without the profile
+// page (until #58) it logs out.
 // While we ask the server who is logged in, the icon keeps its place but is
 // invisible (and can't be clicked), so the cart doesn't jump when the answer comes.
 const AUTH_ICON_CLASS = "hidden lg:block p-2.5 text-bgTxt text-coffee-900 hover:bg-white/20 rounded-2xl transition-all duration-300";
@@ -53,7 +56,16 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     <LuShoppingBag />
                     <CartNumBadge num={totalNum} />
                 </button>
-                {LOGIN_ENABLED && (user ? (
+                {LOGIN_ENABLED && (user ? (PROFILE_ENABLED ? (
+                    <Link
+                        to={PROFILE_PATH}
+                        className={authIconClass}
+                        aria-label={`Profile (${user.username})`}
+                        title={`Profile (${user.username})`}
+                    >
+                        <LuCircleUser aria-hidden="true" />
+                    </Link>
+                ) : (
                     <button
                         type="button"
                         onClick={() => {void logout();}}
@@ -63,7 +75,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     >
                         <LuLogOut aria-hidden="true" />
                     </button>
-                ) : (
+                )) : (
                     <Link
                         to={LOGIN_PATH}
                         state={loginLinkState(location)}
