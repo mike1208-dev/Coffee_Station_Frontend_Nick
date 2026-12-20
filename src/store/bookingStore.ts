@@ -3,7 +3,7 @@ import { api } from "../api/client";
 import { z } from "zod";
 import { getErrorMessage } from "../shared/lib/getErrorMessage";
 
-const BookingTimeSchema = z.enum(["Morning", "Afternoon", "Evening"]);
+export const BookingTimeSchema = z.enum(["Morning", "Afternoon", "Evening"]);
 export type BookingTime = z.infer<typeof BookingTimeSchema>;
 
 // What the form sends. The names match the backend exactly.
