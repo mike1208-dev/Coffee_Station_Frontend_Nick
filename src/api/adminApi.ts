@@ -2,6 +2,7 @@ import { z } from "zod";
 import { ApiError } from "./client";
 import { getSessionAccount, waitLikeTheServer } from "./fakeAccounts";
 import { localDate } from "../shared/lib/localDate";
+import { BookingTimeSchema } from "../store/bookingStore";
 
 // A booking as the admin API will send it (backend #47): with the phone, which
 // only the admin may see.
@@ -10,7 +11,7 @@ export const AdminBookingSchema = z.object({
     name: z.string(),
     phone: z.string(),
     date: z.string(), // "2026-12-18"
-    time: z.enum(["Morning", "Afternoon", "Evening"]),
+    time: BookingTimeSchema,
     guestCount: z.number(),
     note: z.string().nullable(),
 });

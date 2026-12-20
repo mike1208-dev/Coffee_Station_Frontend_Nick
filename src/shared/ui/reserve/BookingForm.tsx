@@ -5,6 +5,7 @@ import { Button } from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { cafeInfo } from "../../data/cafeInfo";
 import { MAX_GUESTS, NAME_MAX_LENGTH, NOTE_MAX_LENGTH, PHONE_MAX_LENGTH } from "../../data/formLimits";
+import { localDate } from "../../lib/localDate";
 
 // The value goes to the backend, the label is what the customer sees.
 const TIMES: { value: BookingTime; label: string }[] = [
@@ -14,9 +15,6 @@ const TIMES: { value: BookingTime; label: string }[] = [
 ];
 
 const emptyForm = { name: "", phone: "", date: "", guestCount: 2, time: "Morning" as BookingTime, note: "" };
-
-// Today as "YYYY-MM-DD" in the customer's timezone ("en-CA" uses this format).
-const today = () => new Date().toLocaleDateString("en-CA");
 
 export const BookingForm = () => {
     const createBooking = bookingStore((state) => state.createBooking);
@@ -113,7 +111,7 @@ export const BookingForm = () => {
                                         <input 
                                             type="date" 
                                             value={formData.date}
-                                            min={today()}
+                                            min={localDate()}
                                             id="date"
                                             onChange={(e) => {setFormData({...formData, date: e.target.value})}}
                                             required

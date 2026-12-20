@@ -3,11 +3,11 @@ import { Navigate } from "react-router-dom";
 import type { AdminBooking } from "../../api/adminApi";
 import { authStore } from "../../store/authStore";
 import { adminStore } from "../../store/adminStore";
+import { BookingTimeSchema } from "../../store/bookingStore";
 import { LOGIN_PATH } from "../../shared/lib/loginLinkState";
 import { addDays, localDate } from "../../shared/lib/localDate";
 
 const ADMIN_PATH = "/admin";
-const TIMES = ["Morning", "Afternoon", "Evening"] as const;
 const DAY_BUTTON_CLASS = "mdRound_light_btn-time px-4";
 
 // Only for the admin. Hiding the page is only for comfort: the server checks the role
@@ -83,7 +83,7 @@ const BookingsOfDay = ({ date }: { date: string }) => {
             <p role="status" className="text-coffee-900 font-bold mb-6">
                 {bookings.length} {bookings.length === 1 ? "booking" : "bookings"} · {guests} {guests === 1 ? "guest" : "guests"}
             </p>
-            {TIMES.map((time) => {
+            {BookingTimeSchema.options.map((time) => {
                 const ofTime = bookings.filter((booking) => booking.time === time);
                 return ofTime.length > 0 && (
                     <section key={time} className="mb-6" aria-labelledby={`time-${time}`}>
