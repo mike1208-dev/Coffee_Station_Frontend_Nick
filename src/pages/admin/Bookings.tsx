@@ -1,36 +1,19 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import type { AdminBooking } from "../../api/adminApi";
-import { authStore } from "../../store/authStore";
 import { adminStore } from "../../store/adminStore";
 import { BookingTimeSchema } from "../../store/bookingStore";
-import { LOGIN_PATH } from "../../shared/lib/loginLinkState";
 import { addDays, localDate } from "../../shared/lib/localDate";
+import { AdminLayout } from "./AdminLayout";
 
-const ADMIN_PATH = "/admin";
 const DAY_BUTTON_CLASS = "mdRound_light_btn-time px-4";
 
-// Only for the admin. Hiding the page is only for comfort: the server checks the role
-// on every request (backend #47), so a customer gets no bookings even if they open it.
+// The server checks the role on every request (backend #47), so a customer gets
+// no bookings even if they open this page; AdminLayout only hides it.
 export const AdminBookings = () => {
-    const user = authStore((state) => state.user);
-    const isCheckingSession = authStore((state) => state.isCheckingSession);
     const [date, setDate] = useState(localDate);
 
-    if (isCheckingSession) {
-        return <AdminShell><p className="text-coffee-900">Loading...</p></AdminShell>;
-    }
-    if (!user) {
-        return <Navigate to={LOGIN_PATH} state={{ from: ADMIN_PATH }} replace />;
-    }
-    if (user.role !== "Admin") {
-        return <Navigate to="/" replace />;
-    }
-
     return (
-        <AdminShell>
-            <h1 className="text-smTtl sm:text-Ttl font-serif font-bold text-coffee-900 leading-tight mb-6">Bookings</h1>
-
+        <AdminLayout title="Bookings">
             <div className="flex flex-wrap items-end gap-3 mb-6">
                 <div className="space-y-1.5 grow sm:grow-0">
                     <label className="booking_form_label" htmlFor="booking-day">Day</label>
@@ -50,17 +33,9 @@ export const AdminBookings = () => {
             </div>
 
             <BookingsOfDay date={date} />
-        </AdminShell>
+        </AdminLayout>
     );
 };
-
-const AdminShell = ({ children }: { children: ReactNode }) => (
-    <main className="py-24 sm:py-32 px-4 sm:px-6">
-        <section className="max-w-3xl mx-auto mt-8 sm:mt-12 rounded-[32px] sm:rounded-[40px] shadow-2xl border border-white/20 bg-coffee-900/5 p-6 sm:p-10">
-            {children}
-        </section>
-    </main>
-);
 
 const BookingsOfDay = ({ date }: { date: string }) => {
     const bookings = adminStore((state) => state.bookings);

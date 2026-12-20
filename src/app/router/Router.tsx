@@ -18,6 +18,7 @@ const Login = lazy(() => import("../../pages/Login").then((m) => ({ default: m.L
 const Register = lazy(() => import("../../pages/Register").then((m) => ({ default: m.Register })));
 const Profile = lazy(() => import("../../pages/Profile").then((m) => ({ default: m.Profile })));
 const AdminBookings = lazy(() => import("../../pages/admin/Bookings").then((m) => ({ default: m.AdminBookings })));
+const AdminOrders = lazy(() => import("../../pages/admin/Orders").then((m) => ({ default: m.AdminOrders })));
 const DesignSystem = lazy(() => import("../../pages/DesignSystem").then((m) => ({ default: m.DesignSystem })));
 const NotFound = lazy(() => import("../../pages/NotFound").then((m) => ({ default: m.NotFound })));
 
@@ -37,6 +38,7 @@ export const Router = () => {
                         {LOGIN_ENABLED && <Route path="/register" element={<Register/>}/>}
                         {PROFILE_ENABLED && <Route path="/profile" element={<Profile/>}/>}
                         {ADMIN_ENABLED && <Route path="/admin" element={<AdminBookings/>}/>}
+                        {ADMIN_ENABLED && <Route path="/admin/orders" element={<AdminOrders/>}/>}
                         <Route path="*" element={<NotFound/>}/>
                     </Route>
                 </Routes>
