@@ -46,7 +46,8 @@ export const adminStore = create<adminStoreType>((set, get) => ({
     },
 
     loadOrders: async (page, date) => {
-        set({ ordersPage: page, ordersDate: date, orders: [], isLoadingOrders: true, ordersError: null });
+        // The old list stays while loading (the page hides it), so the page buttons stay enabled.
+        set({ ordersPage: page, ordersDate: date, isLoadingOrders: true, ordersError: null });
         // The admin may click another page or day meanwhile: keep only the newest answer.
         const isStillWanted = () => get().ordersPage === page && get().ordersDate === date;
         try {
@@ -56,7 +57,7 @@ export const adminStore = create<adminStoreType>((set, get) => ({
         } catch (err) {
             if (!isStillWanted()) return;
             if (err instanceof ApiError && err.status === 401) authStore.setState({ user: null });
-            set({ ordersError: getErrorMessage(err), isLoadingOrders: false });
+            set({ orders: [], ordersError: getErrorMessage(err), isLoadingOrders: false });
         }
     },
 }));

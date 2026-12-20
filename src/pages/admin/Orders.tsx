@@ -45,21 +45,22 @@ export const AdminOrders = () => {
                 <button type="button" className={PAGE_BUTTON_CLASS} onClick={() => changeDate("")} disabled={date === ""}>All days</button>
             </div>
 
-            <OrdersList orders={orders} isLoading={isLoading} error={error} />
+            <OrdersList orders={orders} page={page} isLoading={isLoading} error={error} />
 
             <nav aria-label="Order pages" className="flex items-center justify-between gap-3 mt-6">
-                <button type="button" className={PAGE_BUTTON_CLASS} onClick={() => setPage(page - 1)} disabled={page === 1 || isLoading}>Previous page</button>
+                <button type="button" className={PAGE_BUTTON_CLASS} onClick={() => setPage(page - 1)} disabled={page === 1}>Previous page</button>
                 <span className="text-coffee-900">Page {page}</span>
-                <button type="button" className={PAGE_BUTTON_CLASS} onClick={() => setPage(page + 1)} disabled={!hasNextPage || isLoading}>Next page</button>
+                <button type="button" className={PAGE_BUTTON_CLASS} onClick={() => setPage(page + 1)} disabled={!hasNextPage}>Next page</button>
             </nav>
         </AdminLayout>
     );
 };
 
-const OrdersList = ({ orders, isLoading, error }: { orders: AdminOrder[], isLoading: boolean, error: string | null }) => {
+const OrdersList = ({ orders, page, isLoading, error }: { orders: AdminOrder[], page: number, isLoading: boolean, error: string | null }) => {
     if (isLoading) return <p role="status" className="text-coffee-900">Loading orders...</p>;
     if (error) return <p role="alert" className="text-terracotta font-medium">{error}</p>;
-    if (orders.length === 0) return <p role="status" className="text-coffee-900">No orders yet.</p>;
+    // Page 1 can be full with nothing after it, so a later empty page says "No more".
+    if (orders.length === 0) return <p role="status" className="text-coffee-900">{page > 1 ? "No more orders." : "No orders yet."}</p>;
 
     return (
         <ul className="space-y-3">
