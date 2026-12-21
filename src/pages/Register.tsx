@@ -51,7 +51,7 @@ export const Register = () => {
                     <h1 className="text-smTtl sm:text-Ttl font-serif font-bold text-coffee-900 leading-tight mb-2">
                         Create your <span className="text-primary italic">account</span>
                     </h1>
-                    <p className="text-coffee-800/80 mb-6 sm:mb-8">Register to check out and book a table.</p>
+                    <p className="text-coffee-850 mb-6 sm:mb-8">Register to check out and book a table.</p>
 
                     <form
                         className="space-y-4 sm:space-y-6"
@@ -128,7 +128,7 @@ export const Register = () => {
                         </div>
 
                         {/* role="alert": a screen reader reads the error out as soon as it shows. */}
-                        {error && <p id={ERROR_ID} role="alert" className="text-terracotta text-smTxt font-medium">{error}</p>}
+                        {error && <p id={ERROR_ID} role="alert" className="text-error text-smTxt font-medium">{error}</p>}
 
                         <Button
                             content={isRegistering ? "Creating account..." : "Create account"}

@@ -48,7 +48,7 @@ const BookingsOfDay = ({ date }: { date: string }) => {
     }, [date, loadBookings]);
 
     if (isLoading) return <p role="status" className="text-coffee-900">Loading bookings...</p>;
-    if (error) return <p role="alert" className="text-terracotta font-medium">{error}</p>;
+    if (error) return <p role="alert" className="text-error font-medium">{error}</p>;
     if (bookings.length === 0) return <p role="status" className="text-coffee-900">No bookings for this day.</p>;
 
     const guests = bookings.reduce((sum, booking) => sum + booking.guestCount, 0);

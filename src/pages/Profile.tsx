@@ -58,7 +58,7 @@ export const Profile = () => {
                 {user.role === "Admin" && " (Admin)"}
             </p>
 
-            {loadError && <p role="alert" className="text-terracotta text-smTxt font-medium">{loadError}</p>}
+            {loadError && <p role="alert" className="text-error text-smTxt font-medium">{loadError}</p>}
             {!ownProfile && !loadError && <p className="text-coffee-900">Loading...</p>}
             {/* key: fresh forms for each profile. Siblings need different keys. */}
             {ownProfile && <PhoneForm key={`phone-${ownProfile.id}`} savedPhone={ownProfile.phone} />}
@@ -129,7 +129,7 @@ const PhoneForm = ({ savedPhone }: { savedPhone: string }) => {
             </div>
 
             {/* role="alert" / role="status": a screen reader reads the message out when it shows. */}
-            {phoneError && <p id={PHONE_ERROR_ID} role="alert" className="text-terracotta text-smTxt font-medium">{phoneError}</p>}
+            {phoneError && <p id={PHONE_ERROR_ID} role="alert" className="text-error text-smTxt font-medium">{phoneError}</p>}
             <p role="status" className="text-coffee-900 text-smTxt font-medium empty:hidden">{isPhoneSaved ? "Phone saved" : ""}</p>
 
             <Button
@@ -201,7 +201,7 @@ const DeleteAccount = ({ isAdmin, onBeforeDelete, onDeleteFailed }: { isAdmin: b
                         />
                     </div>
 
-                    {deleteError && <p id={DELETE_ERROR_ID} role="alert" className="text-terracotta text-smTxt font-medium">{deleteError}</p>}
+                    {deleteError && <p id={DELETE_ERROR_ID} role="alert" className="text-error text-smTxt font-medium">{deleteError}</p>}
 
                     <Button
                         content={isDeleting ? "Deleting..." : "Delete my account"}

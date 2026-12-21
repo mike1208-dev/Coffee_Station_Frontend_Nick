@@ -19,7 +19,7 @@ export const StorySection = () => {
                     <h2 className="text-smTtl sm:text-Ttl font-bold text-coffee-900 font-serif leading-tight">
                         Crafted with <span className="text-terracotta italic font-normal">Passion</span> & Precision
                     </h2>
-                    <div className="space-y-4 sm:space-y-6 text-coffee-800/80 sm:text-mdTxt leading-relaxed font-medium">
+                    <div className="space-y-4 sm:space-y-6 text-coffee-850 sm:text-mdTxt leading-relaxed font-medium">
                         <p>Coffee'station began with a simple yet ambitious mission: to redefine the daily coffee ritual. We saw an opportunity to blend the warmth of traditional café culture with a modern, premium aesthetic.</p>
                         <p>Our beans are curated from sustainable micro-lots across the globe, each roasted to highlight its unique terroir. But more than the beans, we value the community we've built, one cup at a time.</p>
                     </div>

@@ -12,7 +12,7 @@ export const TopSellingSection = () => {
             <div className="container mx-auto px-6 relative z-10">
                 <div className="text-center mb-10 sm:mb-16">
                     <h2 className="text-smTtl sm:text-Ttl md:text-mdTtl font-bold text-coffee-900 mb-4 font-serif">Our Best Sellers</h2>
-                    <p className="text-coffee-800/80 max-w-2xl mx-auto sm:text-mdTxt font-medium">Handpicked favorites that defining our passion for coffee and comfort.</p>
+                    <p className="text-coffee-850 max-w-2xl mx-auto sm:text-mdTxt font-medium">Handpicked favorites that defining our passion for coffee and comfort.</p>
                 </div>
 
                 <ProductsStatus />

@@ -67,7 +67,7 @@ export const ChangePasswordForm = () => {
                 ))}
 
                 {/* role="alert" / role="status": a screen reader reads the message out when it shows. */}
-                {passwordError && <p id={ERROR_ID} role="alert" className="text-terracotta text-smTxt font-medium">{passwordError}</p>}
+                {passwordError && <p id={ERROR_ID} role="alert" className="text-error text-smTxt font-medium">{passwordError}</p>}
                 <p role="status" className="text-coffee-900 text-smTxt font-medium empty:hidden">{isPasswordChanged ? "Password changed" : ""}</p>
 
                 <Button

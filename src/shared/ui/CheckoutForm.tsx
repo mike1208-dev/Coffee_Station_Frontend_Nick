@@ -46,7 +46,7 @@ export const CheckoutForm = () => {
                 className="form_input py-3 px-4"
                 aria-label="Phone"
             />
-            {error && <p className="text-terracotta text-smTxt font-medium">{error}</p>}
+            {error && <p className="text-error text-smTxt font-medium">{error}</p>}
             <Button
                 type="submit"
                 content={isSubmitting ? "Placing order..." : "Checkout"}
