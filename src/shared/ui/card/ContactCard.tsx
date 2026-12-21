@@ -7,7 +7,7 @@ export const ContactCard = ({title, content, icon: Icon,}: {title: string, conte
             <Icon />
         </div>
         <h3 className="text-bgTxt sm:text-lgTxt font-serif font-bold text-coffee-900 mb-2 sm:mb-3">{title}</h3>
-        <p className="text-smTxt sm:text-base text-coffee-800/60 font-medium leading-relaxed whitespace-pre-line">{content}</p>
+        <p className="text-smTxt sm:text-base text-coffee-850 font-medium leading-relaxed whitespace-pre-line">{content}</p>
     </div>
   );
 };

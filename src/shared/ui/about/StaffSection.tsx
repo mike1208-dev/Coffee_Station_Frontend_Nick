@@ -8,7 +8,7 @@ export const StaffSection = () => {
                 <h2 className="text-smTtl sm:text-Ttl font-bold text-coffee-900 font-serif mb-4 italic">
                     The <span className="not-italic">Artisans</span>
                 </h2>
-                <p className="text-coffee-800/60 font-medium text-smTxt sm:text-base">Meet the passionate minds behind your perfect cup.</p>
+                <p className="text-coffee-850 font-medium text-smTxt sm:text-base">Meet the passionate minds behind your perfect cup.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
                 {staffs.map((item) => {

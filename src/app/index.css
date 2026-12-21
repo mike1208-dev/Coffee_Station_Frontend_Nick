@@ -71,7 +71,7 @@ body {
         @apply w-6 h-6 rounded-full bg-white/30 flex items-center justify-center hover:bg-white/50 transition-colors text-smTxt
     }
     .nav_btn_header {
-        @apply text-sm1Txt lg:text-smTxt font-bold tracking-widest transition-all duration-300 relative uppercase text-coffee-900/50 hover:text-coffee-900
+        @apply text-sm1Txt lg:text-smTxt font-bold tracking-widest transition-all duration-300 relative uppercase text-coffee-800 hover:text-coffee-900
     }
     .nav_btn_header-act {
         @apply text-sm1Txt lg:text-smTxt font-bold tracking-widest transition-all duration-300 relative uppercase text-coffee-900
