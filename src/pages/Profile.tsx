@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
-import { LuLock, LuPhone } from "react-icons/lu";
+import { LuPhone } from "react-icons/lu";
 import { authStore } from "../store/authStore";
 import { profileStore } from "../store/profileStore";
 import { Button } from "../shared/ui/buttons/Button";
+import { PasswordInput } from "../shared/ui/inputs/PasswordInput";
 import { ChangePasswordForm } from "../shared/ui/profile/ChangePasswordForm";
 import { PASSWORD_MAX_LENGTH, PHONE_MAX_LENGTH } from "../shared/data/formLimits";
 import { LOGIN_PATH, PROFILE_PATH } from "../shared/lib/loginLinkState";
@@ -186,23 +187,18 @@ const DeleteAccount = ({ isAdmin, onBeforeDelete, onDeleteFailed }: { isAdmin: b
                 >
                     <div className="space-y-1.5 sm:space-y-2">
                         <label className="booking_form_label" htmlFor="delete-password">Your password</label>
-                        <div className="relative group">
-                            <LuLock className="form_icon" aria-hidden="true" />
-                            <input
-                                type="password"
-                                id="delete-password"
-                                value={password}
-                                onChange={(e) => { setPassword(e.target.value); clearMessages(); }}
-                                required
-                                maxLength={PASSWORD_MAX_LENGTH}
-                                autoComplete="current-password"
-                                // The box opens on a click, so the field it asks for gets the focus.
-                                autoFocus
-                                aria-invalid={deleteError ? true : undefined}
-                                aria-describedby={deleteError ? DELETE_ERROR_ID : undefined}
-                                className="form_input form_input-icon"
-                            />
-                        </div>
+                        <PasswordInput
+                            id="delete-password"
+                            value={password}
+                            onChange={(e) => { setPassword(e.target.value); clearMessages(); }}
+                            required
+                            maxLength={PASSWORD_MAX_LENGTH}
+                            autoComplete="current-password"
+                            // The box opens on a click, so the field it asks for gets the focus.
+                            autoFocus
+                            aria-invalid={deleteError ? true : undefined}
+                            aria-describedby={deleteError ? DELETE_ERROR_ID : undefined}
+                        />
                     </div>
 
                     {deleteError && <p id={DELETE_ERROR_ID} role="alert" className="text-terracotta text-smTxt font-medium">{deleteError}</p>}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { LuLock, LuUser } from "react-icons/lu";
+import { LuUser } from "react-icons/lu";
 import { authStore } from "../store/authStore";
 import { Button } from "../shared/ui/buttons/Button";
+import { PasswordInput } from "../shared/ui/inputs/PasswordInput";
 import { cafeInfo } from "../shared/data/cafeInfo";
 import { PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from "../shared/data/formLimits";
 import { getPathAfterLogin } from "../shared/lib/pathAfterLogin";
@@ -68,21 +69,16 @@ export const Login = () => {
 
                         <div className="space-y-1.5 sm:space-y-2">
                             <label className="booking_form_label" htmlFor="password">Password</label>
-                            <div className="relative group">
-                                <LuLock className="form_icon" aria-hidden="true" />
-                                <input
-                                    type="password"
-                                    id="password"
-                                    value={password}
-                                    onChange={(e) => { setPassword(e.target.value); clearError(); }}
-                                    required
-                                    maxLength={PASSWORD_MAX_LENGTH}
-                                    autoComplete="current-password"
-                                    aria-invalid={error ? true : undefined}
-                                    aria-describedby={error ? ERROR_ID : undefined}
-                                    className="form_input form_input-icon"
-                                />
-                            </div>
+                            <PasswordInput
+                                id="password"
+                                value={password}
+                                onChange={(e) => { setPassword(e.target.value); clearError(); }}
+                                required
+                                maxLength={PASSWORD_MAX_LENGTH}
+                                autoComplete="current-password"
+                                aria-invalid={error ? true : undefined}
+                                aria-describedby={error ? ERROR_ID : undefined}
+                            />
                         </div>
 
                         {/* role="alert": a screen reader reads the error out as soon as it shows. */}

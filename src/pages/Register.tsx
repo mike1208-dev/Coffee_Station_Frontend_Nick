@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { LuLock, LuPhone, LuUser } from "react-icons/lu";
+import { LuPhone, LuUser } from "react-icons/lu";
 import { authStore } from "../store/authStore";
 import { Button } from "../shared/ui/buttons/Button";
+import { PasswordInput } from "../shared/ui/inputs/PasswordInput";
 import {
     PASSWORD_MAX_LENGTH,
     PASSWORD_MIN_LENGTH,
@@ -88,22 +89,17 @@ export const Register = () => {
 
                         <div className="space-y-1.5 sm:space-y-2">
                             <label className="booking_form_label" htmlFor="password">Password</label>
-                            <div className="relative group">
-                                <LuLock className="form_icon" aria-hidden="true" />
-                                <input
-                                    type="password"
-                                    id="password"
-                                    value={password}
-                                    onChange={(e) => { setPassword(e.target.value); clearError(); }}
-                                    required
-                                    minLength={PASSWORD_MIN_LENGTH}
-                                    maxLength={PASSWORD_MAX_LENGTH}
-                                    autoComplete="new-password"
-                                    aria-invalid={error ? true : undefined}
-                                    aria-describedby={describedBy(PASSWORD_HINT_ID)}
-                                    className="form_input form_input-icon"
-                                />
-                            </div>
+                            <PasswordInput
+                                id="password"
+                                value={password}
+                                onChange={(e) => { setPassword(e.target.value); clearError(); }}
+                                required
+                                minLength={PASSWORD_MIN_LENGTH}
+                                maxLength={PASSWORD_MAX_LENGTH}
+                                autoComplete="new-password"
+                                aria-invalid={error ? true : undefined}
+                                aria-describedby={describedBy(PASSWORD_HINT_ID)}
+                            />
                             <p id={PASSWORD_HINT_ID} className="text-smTxt text-coffee-900">
                                 At least {PASSWORD_MIN_LENGTH} characters
                             </p>
