@@ -178,7 +178,7 @@ export const BookingForm = () => {
                             <div>
                                 <h2 className="text-lgTxt sm:text-smTtl font-serif font-bold text-coffee-900 mb-2">Table Reserved!</h2>
                                 {savedBooking && (
-                                    <p className="text-coffee-800/70 text-smTxt sm:text-base">
+                                    <p className="text-coffee-850 text-smTxt sm:text-base">
                                         {savedBooking.name}, {savedBooking.guestCount} {savedBooking.guestCount === 1 ? "person" : "people"}
                                         <br />
                                         {savedBooking.date.slice(0, 10)} at {TIMES.find((t) => t.value === savedBooking.time)?.label}

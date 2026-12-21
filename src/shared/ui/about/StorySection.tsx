@@ -10,7 +10,7 @@ export const StorySection = () => {
                 <h1 className="text-Ttl sm:text-bgTtl md:text-lgTtl font-bold text-coffee-900 mb-6 sm:mb-8 font-serif italic">
                     The <span className="not-italic">Story</span>
                 </h1>
-                <p className="text-mdTxt sm:text-bgTxt text-coffee-800/70 max-w-2xl mx-auto font-medium leading-relaxed">From a solitary bean to a shared sanctuary. We've been crafting moments of comfort and connection since our first pour.</p>
+                <p className="text-mdTxt sm:text-bgTxt text-coffee-850 max-w-2xl mx-auto font-medium leading-relaxed">From a solitary bean to a shared sanctuary. We've been crafting moments of comfort and connection since our first pour.</p>
             </div>
             <div className="grid lg:grid-cols-2 gap-10 sm:gap-16 items-center mb-20 sm:mb-32">
                 <ImageCard src={src} alt="Three friends toasting with two lattes and an iced coffee" divStyle="about_image_card" imgStyle="about_image_card-img" loading="eager"/>

@@ -21,7 +21,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
     }, [isCartOpen, resetOrder]);
 
     return (
-        <aside className={`fixed top-0 right-0 h-full w-full max-w-md backdrop-blur-xl z-50 shadow-2xl flex flex-col border-1 border-white/30 ${isCartOpen ? "" : "hidden"}`}>
+        <aside className={`fixed top-0 right-0 h-full w-full max-w-md bg-cream/75 backdrop-blur-xl z-50 shadow-2xl flex flex-col border-1 border-white/30 ${isCartOpen ? "" : "hidden"}`}>
             <div className="p-6 flex items-center justify-between border-b border-white/10">
                 <h2 className="text-2xl font-serif font-bold text-coffee-900 flex items-center gap-2">
                     <LuShoppingBag />

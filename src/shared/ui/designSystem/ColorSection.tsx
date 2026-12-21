@@ -10,6 +10,7 @@ const colorList = [
     "bg-coffee-600",
     "bg-coffee-700",
     "bg-coffee-800",
+    "bg-coffee-850",
     "bg-coffee-900",
     "bg-coffee-950",
     "bg-primary",
@@ -17,6 +18,7 @@ const colorList = [
     "bg-cream",
     "bg-beige",
     "bg-terracotta",
+    "bg-error",
 ];
 
 export const ColorSection = () => {
