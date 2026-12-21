@@ -28,7 +28,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
     const authIconClass = `${AUTH_ICON_CLASS} ${isCheckingSession ? "invisible" : ""}`;
 
     return (
-        <nav className="fixed top-4 z-50 left-1/2 w-[94%] sm:w-[90%] max-w-5xl py-2 px-4 md:px-10 rounded-[28px] border border-white/20 shadow-2xl backdrop-blur-xl  bg-white/40 transition-all duration-500 ease-in-out flex items-center justify-between -translate-x-1/2">
+        <nav className="fixed top-4 z-50 left-1/2 w-[94%] sm:w-[90%] max-w-5xl py-2 px-4 md:px-10 rounded-[28px] border border-white/20 shadow-2xl backdrop-blur-xl bg-cream/90 transition-all duration-500 ease-in-out flex items-center justify-between -translate-x-1/2">
             <Link to="/" className="flex items-center gap-2 text-bgTxt sm:text-lgTxt md:text-bgTxt lg:text-lgTxt font-bold text-coffee-900 tracking-tight shrink-0 z-20 font-serif group">
                 <span className="p-1.5 sm:p-2 bg-coffee-900 rounded-xl sm:rounded-2xl text-white group-hover:rotate-12 transition-transform duration-300">
                     <LuCoffee />

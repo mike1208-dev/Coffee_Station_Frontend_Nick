@@ -11,9 +11,9 @@ export const CommunityLoveSection = () => {
             <div className="container mx-auto px-6">
                 <div className="text-center mb-10 sm:mb-12">
                     <h2 className="text-smTtl sm:text-Ttl md:text-mdTtl font-bold text-coffee-900 mb-4 font-serif">Community Love</h2>
-                    <p className="text-coffee-800/60 flex items-center justify-center gap-2">
+                    <p className="text-coffee-850 flex items-center justify-center gap-2">
                         <LuArrowLeft />
-                        <span className="text-coffee-800/60 flex items-center justify-center gap-2 text-smTxt sm:text-base">Drag to explore</span>
+                        <span className="text-coffee-850 flex items-center justify-center gap-2 text-smTxt sm:text-base">Drag to explore</span>
                         <LuArrowRight />
                     </p>
                 </div>
