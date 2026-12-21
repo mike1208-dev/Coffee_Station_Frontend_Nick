@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { LuLock } from "react-icons/lu";
 import { profileStore } from "../../../store/profileStore";
 import { Button } from "../buttons/Button";
+import { PasswordInput } from "../inputs/PasswordInput";
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "../../data/formLimits";
 
 const ERROR_ID = "change-password-error";
@@ -49,22 +49,17 @@ export const ChangePasswordForm = () => {
                 {fields.map((field) => (
                     <div key={field.id} className="space-y-1.5 sm:space-y-2">
                         <label className="booking_form_label" htmlFor={field.id}>{field.label}</label>
-                        <div className="relative group">
-                            <LuLock className="form_icon" aria-hidden="true" />
-                            <input
-                                type="password"
-                                id={field.id}
-                                value={form[field.key]}
-                                onChange={(e) => { setForm({ ...form, [field.key]: e.target.value }); clearMessages(); }}
-                                required
-                                minLength={field.minLength}
-                                maxLength={PASSWORD_MAX_LENGTH}
-                                autoComplete={field.autoComplete}
-                                aria-invalid={passwordError ? true : undefined}
-                                aria-describedby={describedBy(field.hintId)}
-                                className="form_input form_input-icon"
-                            />
-                        </div>
+                        <PasswordInput
+                            id={field.id}
+                            value={form[field.key]}
+                            onChange={(e) => { setForm({ ...form, [field.key]: e.target.value }); clearMessages(); }}
+                            required
+                            minLength={field.minLength}
+                            maxLength={PASSWORD_MAX_LENGTH}
+                            autoComplete={field.autoComplete}
+                            aria-invalid={passwordError ? true : undefined}
+                            aria-describedby={describedBy(field.hintId)}
+                        />
                         {field.hintId && (
                             <p id={field.hintId} className="text-smTxt text-coffee-900">At least {PASSWORD_MIN_LENGTH} characters</p>
                         )}
