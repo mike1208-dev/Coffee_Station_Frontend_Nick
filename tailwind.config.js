@@ -17,6 +17,7 @@ export default {
           600: '#a68a76',
           700: '#8c705f', // Roast
           800: '#6f5643', // Dark Roast
+          850: '#5e4838', // subtitles: 4.5:1 or more on every card
           900: '#4a3b32', // Espresso
           950: '#2b211b',
         },
@@ -26,6 +27,7 @@ export default {
         beige: '#E6DCCF',
         terracotta: '#A84224',
         'terracotta-light': '#F0A486', // terracotta text on dark backgrounds
+        error: '#8A3019', // error text: 4.5:1 or more on every card (terracotta is too light)
         "light-bd": '#e8af9e'
       },
       fontFamily: {

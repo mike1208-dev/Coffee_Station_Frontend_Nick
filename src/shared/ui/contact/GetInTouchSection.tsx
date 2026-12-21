@@ -11,7 +11,7 @@ export const GetInTouchSection = () => {
                     <h1 className="text-Ttl sm:text-bgTtl md:text-lgTtl font-bold text-coffee-900 mb-6 sm:mb-8 font-serif italic">
                         Get in <span className="not-italic">Touch</span>
                     </h1>
-                    <p className="text-coffee-800/70 max-w-2xl mx-auto font-medium text-mdTxt sm:text-bgTxt leading-relaxed">Whether you have a question about our beans or just want to share your coffee experience, we're here to listen.</p>
+                    <p className="text-coffee-850 max-w-2xl mx-auto font-medium text-mdTxt sm:text-bgTxt leading-relaxed">Whether you have a question about our beans or just want to share your coffee experience, we're here to listen.</p>
                 </div>
                 {/* Hidden heading: the card titles below are h3, so screen readers need an h2 here. */}
                 <h2 className="sr-only">Ways to reach us</h2>

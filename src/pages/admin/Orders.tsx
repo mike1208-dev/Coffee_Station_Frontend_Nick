@@ -58,7 +58,7 @@ export const AdminOrders = () => {
 
 const OrdersList = ({ orders, page, isLoading, error }: { orders: AdminOrder[], page: number, isLoading: boolean, error: string | null }) => {
     if (isLoading) return <p role="status" className="text-coffee-900">Loading orders...</p>;
-    if (error) return <p role="alert" className="text-terracotta font-medium">{error}</p>;
+    if (error) return <p role="alert" className="text-error font-medium">{error}</p>;
     // Page 1 can be full with nothing after it, so a later empty page says "No more".
     if (orders.length === 0) return <p role="status" className="text-coffee-900">{page > 1 ? "No more orders." : "No orders yet."}</p>;
 

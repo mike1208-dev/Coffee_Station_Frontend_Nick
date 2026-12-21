@@ -14,7 +14,7 @@ export const AmbienceSection = () => {
                     Our
                     <span className="not-italic"> Ambience</span>
                 </h2>
-                <p className="text-coffee-800/70 max-w-xl mx-auto font-medium sm:text-mdTxt">A sanctuary crafted for focus, connection, and the perfect brew. <br />
+                <p className="text-coffee-850 max-w-xl mx-auto font-medium sm:text-mdTxt">A sanctuary crafted for focus, connection, and the perfect brew. <br />
                     Every corner tells a story of warmth.</p>
             </div>
 
