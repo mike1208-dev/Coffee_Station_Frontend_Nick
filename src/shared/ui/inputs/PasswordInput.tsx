@@ -30,7 +30,8 @@ export const PasswordInput = (props: PasswordInputProps) => {
                 // Shown as text, the browser must not fix or capitalize the password.
                 spellCheck={false}
                 autoCapitalize="none"
-                className="form_input form_input-icon pr-12 sm:pr-14"
+                // Edge adds its own eye to password fields; hide it so there is only ours.
+                className="form_input form_input-icon pr-12 sm:pr-14 [&::-ms-reveal]:hidden"
             />
             {/* One name, and aria-pressed says on or off: "Show password, toggle button, pressed". */}
             <button
