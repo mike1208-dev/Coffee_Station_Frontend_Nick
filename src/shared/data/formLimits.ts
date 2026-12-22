@@ -6,7 +6,6 @@ export const NOTE_MAX_LENGTH = 500;
 export const MAX_GUESTS = 10;
 export const USERNAME_MIN_LENGTH = 3;
 export const USERNAME_MAX_LENGTH = 30;
-// Letters, numbers and "_". The backend lowercases the username, so capitals are fine here.
-export const USERNAME_PATTERN = "[A-Za-z0-9_]+";
-export const PASSWORD_MIN_LENGTH = 12;
+// Usernames: any visible keyboard character, no spaces (checked in authApi.ts).
+export const PASSWORD_MIN_LENGTH = 4;
 export const PASSWORD_MAX_LENGTH = 128;
