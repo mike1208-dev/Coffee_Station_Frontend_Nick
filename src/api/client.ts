@@ -1,7 +1,8 @@
 import { z, type ZodType } from "zod";
 import { DEFAULT_ERROR_MESSAGE } from "../shared/lib/getErrorMessage";
 
-const API_URL = import.meta.env.VITE_API_URL;
+// Empty on the live site: requests go to /api on this website (see functions/api).
+const API_URL = import.meta.env.VITE_API_URL ?? "";
 
 // An error the UI can show: the server's message plus the HTTP status (0 = no connection).
 export class ApiError extends Error {

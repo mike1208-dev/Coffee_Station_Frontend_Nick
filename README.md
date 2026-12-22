@@ -41,7 +41,7 @@ Create a `.env` file in the project root:
 VITE_API_URL=http://localhost:3000
 ```
 
-(point it at wherever the backend is running)
+(point it at wherever the backend is running on your computer)
 
 ```bash
 npm run dev
@@ -54,6 +54,19 @@ npm run dev
 | `npm run dev` | Start the local dev server |
 | `npm run build` | Type-check and build for production |
 | `npm run lint` | Run ESLint |
+
+## 🌐 Live site (Cloudflare Pages)
+
+The live site sends its API requests to `/api` on its own address. The Pages Function in `functions/api/[[path]].ts` forwards them to the API on Render and passes the answers back unchanged, cookies included. So the browser talks to one site only, and the login cookies work in every browser (`SameSite=Lax`).
+
+Settings in Cloudflare Pages (Settings → Variables and Secrets, Production):
+
+| Variable | Value |
+|---|---|
+| `API_ORIGIN` | The Render API address, for example `https://<name>.onrender.com`. Used by the function. |
+| `VITE_API_URL` | Leave it out (or empty), so the site calls its own `/api`. |
+
+The function sends the visitor's IP to the API in `X-Forwarded-For`, so the API's rate limits count each visitor on their own.
 
 ## 🖼️ Product images
 
