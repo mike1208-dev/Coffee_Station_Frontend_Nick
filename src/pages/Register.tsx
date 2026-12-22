@@ -81,7 +81,7 @@ export const Register = () => {
                                 />
                             </div>
                             <p id={USERNAME_HINT_ID} className="text-smTxt text-coffee-900">
-                                {USERNAME_MIN_LENGTH}–{USERNAME_MAX_LENGTH} characters: letters, numbers and symbols, no spaces
+                                {USERNAME_MIN_LENGTH}–{USERNAME_MAX_LENGTH} characters: English letters, numbers and symbols, no spaces
                             </p>
                         </div>
 

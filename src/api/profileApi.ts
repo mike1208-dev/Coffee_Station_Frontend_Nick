@@ -26,7 +26,7 @@ const PhoneSchema = z.string().trim()
     .min(1, "Phone is required")
     .max(PHONE_MAX_LENGTH, `Phone must be at most ${PHONE_MAX_LENGTH} characters`);
 
-// The same rules as register: 12-128 characters, not trimmed (backend #58).
+// The same rules as register: 4-128 characters, not trimmed (backend #58).
 const NewPasswordSchema = z.string()
     .min(PASSWORD_MIN_LENGTH, `New password must be at least ${PASSWORD_MIN_LENGTH} characters`)
     .max(PASSWORD_MAX_LENGTH, `New password must be at most ${PASSWORD_MAX_LENGTH} characters`);
