@@ -10,7 +10,6 @@ import {
     PHONE_MAX_LENGTH,
     USERNAME_MAX_LENGTH,
     USERNAME_MIN_LENGTH,
-    USERNAME_PATTERN,
 } from "../shared/data/formLimits";
 import { getPathAfterLogin } from "../shared/lib/pathAfterLogin";
 import { LOGIN_PATH, loginLinkState } from "../shared/lib/loginLinkState";
@@ -73,7 +72,6 @@ export const Register = () => {
                                     required
                                     minLength={USERNAME_MIN_LENGTH}
                                     maxLength={USERNAME_MAX_LENGTH}
-                                    pattern={USERNAME_PATTERN}
                                     autoComplete="username"
                                     autoCapitalize="none"
                                     spellCheck={false}
@@ -83,7 +81,7 @@ export const Register = () => {
                                 />
                             </div>
                             <p id={USERNAME_HINT_ID} className="text-smTxt text-coffee-900">
-                                {USERNAME_MIN_LENGTH}–{USERNAME_MAX_LENGTH} characters: letters, numbers and _
+                                {USERNAME_MIN_LENGTH}–{USERNAME_MAX_LENGTH} characters: English letters, numbers and symbols, no spaces
                             </p>
                         </div>
 

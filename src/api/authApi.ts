@@ -41,7 +41,8 @@ const RegisterSchema = z.object({
     username: z.string().trim().toLowerCase()
         .min(USERNAME_MIN_LENGTH, `Username must be at least ${USERNAME_MIN_LENGTH} characters`)
         .max(USERNAME_MAX_LENGTH, `Username must be at most ${USERNAME_MAX_LENGTH} characters`)
-        .regex(/^[a-z0-9_]+$/, "Username can only use letters, numbers and _"),
+        // Any visible keyboard character ("!" to "~"), like the backend (#45).
+        .regex(/^[!-~]+$/, "Username can only use English letters, numbers and symbols, with no spaces"),
     // Not trimmed: a space can be part of a password.
     password: z.string()
         .min(PASSWORD_MIN_LENGTH, `Password must be at least ${PASSWORD_MIN_LENGTH} characters`)
