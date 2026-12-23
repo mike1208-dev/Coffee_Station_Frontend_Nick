@@ -64,9 +64,10 @@ Settings in Cloudflare Pages (Settings → Variables and Secrets, Production):
 | Variable | Value |
 |---|---|
 | `API_ORIGIN` | The Render API address, for example `https://<name>.onrender.com`. Used by the function. |
+| `PROXY_SECRET` | A random secret, the same value as `PROXY_SECRET` on Render. Make one with `openssl rand -base64 48` and add it as a secret (encrypted). |
 | `VITE_API_URL` | Leave it out (or empty), so the site calls its own `/api`. |
 
-The function sends the visitor's IP to the API in `X-Forwarded-For`, so the API's rate limits count each visitor on their own.
+The function sends the visitor's IP in `X-Visitor-IP`, together with `X-Proxy-Secret`. The API trusts that IP only when the secret matches, so someone who calls the Render address directly cannot fake it. The API's rate limits then count each visitor on their own. The API side is backend issue [#63](https://github.com/mike1208-dev/Coffee_Station_Backend/issues/63).
 
 ## 🖼️ Product images
 
