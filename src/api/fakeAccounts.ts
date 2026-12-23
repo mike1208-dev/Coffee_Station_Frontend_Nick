@@ -1,52 +1,41 @@
-import type { AuthUser } from "./authApi";
+import { authApi, type AuthUser } from "./authApi";
 
 // ---------------------------------------------------------------------------
-// THE FAKE "DATABASE" for the fake login, register (#41, #49) and profile (#51).
-// It lives only in memory: a reload starts again from the two accounts below.
-// #55 and #58 replace the fakes with the real API, and then this file is deleted.
+// FAKE PROFILE DATA for the fake profile and admin pages.
+// The login is real (#55): these fakes ask the real API who is logged in,
+// and keep only the phone and a fake password in memory (a reload starts again).
+// #58 and #59 replace the fakes with the real API, and then this file is deleted.
 // ---------------------------------------------------------------------------
-
-// The live site is built from develop, so the fakes are on only with `npm run dev`.
-const FAKES_ENABLED = import.meta.env.DEV;
 
 export const FAKE_DELAY_MS = 500;
 
+// The fake profile cannot know the real password, so it uses this one
+// for "change password" and "delete account" in dev.
+const FAKE_PASSWORD = "fake-password";
+const FAKE_PHONE = "555-0100";
+
 export type FakeAccount = { user: AuthUser; password: string; phone: string };
 
-// Empty in the live build, so nobody can log in there even by typing /login.
-// Try: admin / fake-password  or  customer / fake-password, or register a new customer.
-const FAKE_PASSWORD = FAKES_ENABLED ? "fake-password" : null;
-const fakeAccounts: FakeAccount[] = FAKES_ENABLED && FAKE_PASSWORD ? [
-    { user: { id: "fake-admin", username: "admin", role: "Admin" }, password: FAKE_PASSWORD, phone: "555-0100" },
-    { user: { id: "fake-customer", username: "customer", role: "Customer" }, password: FAKE_PASSWORD, phone: "555-0111" },
-] : [];
-
-// Plays the part of the login cookie: the id of the logged-in account.
-let sessionUserId: string | null = null;
+const fakeAccounts = new Map<string, FakeAccount>();
 
 // Waits like a real request, so the loading state shows.
 export const waitLikeTheServer = () => new Promise((resolve) => setTimeout(resolve, FAKE_DELAY_MS));
 
-export const findAccountByUsername = (username: string) =>
-    fakeAccounts.find((account) => account.user.username === username.trim().toLowerCase());
-
-export const addAccount = (account: FakeAccount) => {
-    fakeAccounts.push(account);
+// The logged-in user (asked from the real API) with their fake phone and password, or null.
+export const getSessionAccount = async (): Promise<FakeAccount | null> => {
+    const user = await authApi.getMe();
+    if (!user) return null;
+    let account = fakeAccounts.get(user.id);
+    if (!account) {
+        account = { user, password: FAKE_PASSWORD, phone: FAKE_PHONE };
+        fakeAccounts.set(user.id, account);
+    }
+    return account;
 };
 
-export const removeAccount = (id: string) => {
-    const index = fakeAccounts.findIndex((account) => account.user.id === id);
-    if (index !== -1) fakeAccounts.splice(index, 1);
+// The fake delete: forgets the fake data and ends the real session.
+// The real account stays until #58 calls DELETE /api/users/me.
+export const removeAccount = async (id: string) => {
+    fakeAccounts.delete(id);
+    await authApi.logout();
 };
-
-export const startSession = (id: string) => {
-    sessionUserId = id;
-};
-
-export const endSession = () => {
-    sessionUserId = null;
-};
-
-// The logged-in account, or null.
-export const getSessionAccount = () =>
-    fakeAccounts.find((account) => account.user.id === sessionUserId) ?? null;

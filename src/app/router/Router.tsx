@@ -2,7 +2,6 @@ import { lazy } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Home } from "../../pages/Home";
 import { Layout } from "../layout/Layout";
-import { LOGIN_ENABLED } from "../../api/authApi";
 import { PROFILE_ENABLED } from "../../api/profileApi";
 import { ADMIN_ENABLED } from "../../api/adminApi";
 
@@ -34,8 +33,8 @@ export const Router = () => {
                         <Route path="/about" element={<About/>}/>
                         <Route path="/contact" element={<Contact/>}/>
                         <Route path="/reserve" element={<Reserve/>}/>
-                        {LOGIN_ENABLED && <Route path="/login" element={<Login/>}/>}
-                        {LOGIN_ENABLED && <Route path="/register" element={<Register/>}/>}
+                        <Route path="/login" element={<Login/>}/>
+                        <Route path="/register" element={<Register/>}/>
                         {PROFILE_ENABLED && <Route path="/profile" element={<Profile/>}/>}
                         {ADMIN_ENABLED && <Route path="/admin" element={<AdminBookings/>}/>}
                         {ADMIN_ENABLED && <Route path="/admin/orders" element={<AdminOrders/>}/>}

@@ -6,6 +6,7 @@ import { Button } from "../shared/ui/buttons/Button";
 import { PasswordInput } from "../shared/ui/inputs/PasswordInput";
 import { cafeInfo } from "../shared/data/cafeInfo";
 import { PASSWORD_MAX_LENGTH, USERNAME_MAX_LENGTH } from "../shared/data/formLimits";
+import { errorFields, type FormField } from "../shared/lib/errorFields";
 import { getPathAfterLogin } from "../shared/lib/pathAfterLogin";
 import { loginLinkState, REGISTER_PATH } from "../shared/lib/loginLinkState";
 
@@ -28,6 +29,10 @@ export const Login = () => {
     if (user) {
         return <Navigate to={getPathAfterLogin(user, location.state, "/")} replace />;
     }
+
+    // Only the fields the error is about are marked and linked to it.
+    const fields = errorFields(error);
+    const isInvalid = (field: FormField) => fields.includes(field);
 
     return (
         <main className="py-24 sm:py-32 px-4 sm:px-6">
@@ -60,8 +65,8 @@ export const Login = () => {
                                     autoComplete="username"
                                     autoCapitalize="none"
                                     spellCheck={false}
-                                    aria-invalid={error ? true : undefined}
-                                    aria-describedby={error ? ERROR_ID : undefined}
+                                    aria-invalid={isInvalid("username") || undefined}
+                                    aria-describedby={isInvalid("username") ? ERROR_ID : undefined}
                                     className="form_input form_input-icon"
                                 />
                             </div>
@@ -76,8 +81,8 @@ export const Login = () => {
                                 required
                                 maxLength={PASSWORD_MAX_LENGTH}
                                 autoComplete="current-password"
-                                aria-invalid={error ? true : undefined}
-                                aria-describedby={error ? ERROR_ID : undefined}
+                                aria-invalid={isInvalid("password") || undefined}
+                                aria-describedby={isInvalid("password") ? ERROR_ID : undefined}
                             />
                         </div>
 
