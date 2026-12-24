@@ -1,11 +1,15 @@
-import { LuSparkles, LuClock4, LuUser, LuCalendar, LuCheck, LuPhone } from "react-icons/lu";
-import { bookingStore, type BookingTime } from "../../../store/bookingStore";
+import { LuSparkles, LuClock4, LuCalendar, LuCheck } from "react-icons/lu";
+import { z } from "zod";
+import { bookingStore, BookingTimeSchema, type BookingTime } from "../../../store/bookingStore";
+import { authStore } from "../../../store/authStore";
 import { IconBadge } from "../badges/IconBadge";
 import { Button } from "../buttons/Button";
 import { useEffect, useState } from "react";
 import { cafeInfo } from "../../data/cafeInfo";
-import { MAX_GUESTS, NAME_MAX_LENGTH, NOTE_MAX_LENGTH, PHONE_MAX_LENGTH } from "../../data/formLimits";
+import { MAX_GUESTS, NOTE_MAX_LENGTH } from "../../data/formLimits";
 import { localDate } from "../../lib/localDate";
+import { loadFromSession, removeFromSession, saveToSession } from "../../lib/sessionSave";
+import { useSendToLogin } from "../../lib/useSendToLogin";
 
 // The value goes to the backend, the label is what the customer sees.
 const TIMES: { value: BookingTime; label: string }[] = [
@@ -14,7 +18,20 @@ const TIMES: { value: BookingTime; label: string }[] = [
     { value: "Evening", label: "06:00 PM" },
 ];
 
-const emptyForm = { name: "", phone: "", date: "", guestCount: 2, time: "Morning" as BookingTime, note: "" };
+// No name or phone: the server copies them from the logged-in account.
+// A half-filled form is kept for this tab, so it survives the trip to the login page.
+const DRAFT_KEY = "coffee-station-booking-draft";
+
+const DraftSchema = z.object({
+    date: z.string(),
+    guestCount: z.number().int().min(1).max(MAX_GUESTS),
+    time: BookingTimeSchema,
+    note: z.string().max(NOTE_MAX_LENGTH),
+});
+
+type Draft = z.infer<typeof DraftSchema>;
+
+const emptyForm: Draft = { date: "", guestCount: 2, time: "Morning", note: "" };
 
 export const BookingForm = () => {
     const createBooking = bookingStore((state) => state.createBooking);
@@ -22,11 +39,25 @@ export const BookingForm = () => {
     const error = bookingStore((state) => state.error);
     const savedBooking = bookingStore((state) => state.savedBooking);
     const isSubmitting = bookingStore((state) => state.isSubmitting);
+    const user = authStore((state) => state.user);
+    const isCheckingSession = authStore((state) => state.isCheckingSession);
+    const sendToLogin = useSendToLogin();
     useEffect(() => resetBooking, [resetBooking]);
     // The success view shows only after the backend saved the booking.
     const isFormVisible = savedBooking === null;
-    const [formData, setFormData] = useState(emptyForm);
-    
+    const [formData, setFormData] = useState<Draft>(() => loadFromSession(DRAFT_KEY, DraftSchema) ?? emptyForm);
+    useEffect(() => {
+        saveToSession(DRAFT_KEY, formData);
+    }, [formData]);
+
+    const startAgain = () => {
+        setFormData(emptyForm);
+        removeFromSession(DRAFT_KEY);
+    };
+
+    // While we ask who is logged in, a neutral text (the button is disabled meanwhile).
+    const buttonText = isSubmitting ? "Reserving..." : user || isCheckingSession ? "Confirm Reservation" : "Log in to reserve";
+
     return (
         <section className="min-h-screen relative overflow-hidden flex items-center justify-center mt-8 sm:mt-12">
 
@@ -59,50 +90,23 @@ export const BookingForm = () => {
                         <form className={`${isFormVisible ? "" : "hidden"} space-y-4 sm:space-y-6 h-full flex flex-col justify-center`}
                             onSubmit={async (e) => {
                                 e.preventDefault();
+                                // Logged out: log in first; the form is kept and the user comes back.
+                                if (!user) {
+                                    sendToLogin();
+                                    return;
+                                }
                                 const note = formData.note.trim();
-                                await createBooking({
-                                    name: formData.name.trim(),
-                                    phone: formData.phone.trim(),
+                                const result = await createBooking({
                                     date: formData.date,
                                     time: formData.time,
                                     guestCount: formData.guestCount,
                                     note: note || undefined,
                                 });
+                                // Saved: the next booking starts empty. The session ended: log in again.
+                                if (result === "done") startAgain();
+                                if (result === "login") sendToLogin();
                             }}
                         >
-                            <div className="space-y-1.5 sm:space-y-2">
-                                <label className="booking_form_label" htmlFor="name">Name</label>
-                                <div className="relative group">
-                                    <LuUser className="form_icon"/>
-                                    <input 
-                                        type="text" 
-                                        placeholder="Example Name" 
-                                        maxLength={NAME_MAX_LENGTH}
-                                        id="name" value={formData.name} 
-                                        onChange={(e) => {setFormData({...formData, name: e.target.value})}} 
-                                        required
-                                        autoComplete="off"
-                                        className="form_input form_input-icon"/>
-                                </div>
-                            </div>
-
-                            <div className="space-y-1.5 sm:space-y-2">
-                                <label className="booking_form_label" htmlFor="phone">Phone</label>
-                                <div className="relative group">
-                                    <LuPhone className="form_icon"/>
-                                    <input
-                                        type="tel"
-                                        placeholder="Phone number"
-                                        id="phone"
-                                        value={formData.phone}
-                                        onChange={(e) => {setFormData({...formData, phone: e.target.value})}}
-                                        required
-                                        maxLength={PHONE_MAX_LENGTH}
-                                        autoComplete="tel"
-                                        className="form_input form_input-icon"/>
-                                </div>
-                            </div>
-
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div className="space-y-1.5 sm:space-y-2">
                                     <label className="booking_form_label" htmlFor="date">Date</label>
@@ -161,13 +165,26 @@ export const BookingForm = () => {
                                     className="form_input py-3 px-4 text-smTxt sm:text-base resize-none"/>
                             </div>
 
-                            {error && <p className="text-error text-smTxt font-medium">{error}</p>}
+                            {/* Nothing while we ask the server who is logged in. */}
+                            {!isCheckingSession && (
+                                <p className="text-smTxt text-coffee-900">
+                                    {user ? (
+                                        <>Booking as <span className="font-bold break-all">{user.username}</span>, with the phone number on your account.</>
+                                    ) : (
+                                        "Log in to reserve. What you filled in stays here."
+                                    )}
+                                </p>
+                            )}
+
+                            {/* role="alert": a screen reader reads the error out as soon as it shows. */}
+                            {error && <p role="alert" className="text-error text-smTxt font-medium">{error}</p>}
 
                             <Button
-                                content={isSubmitting ? "Reserving..." : "Confirm Reservation"}
+                                content={buttonText}
                                 className="mdRound_dark_btn-bigSize"
                                 type="submit"
-                                disabled={isSubmitting}
+                                // Until the server answers, we can't tell if this is Confirm or Log in.
+                                disabled={isSubmitting || isCheckingSession}
                             />
                         </form>
 
@@ -185,7 +202,7 @@ export const BookingForm = () => {
                                     </p>
                                 )}
                             </div>
-                            <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {setFormData(emptyForm); resetBooking();}}/>
+                            <Button content="Book Another Table" className="flRound_dark_btn mt-6" onClick={() => {startAgain(); resetBooking();}}/>
                         </div>
                         
                     </div>

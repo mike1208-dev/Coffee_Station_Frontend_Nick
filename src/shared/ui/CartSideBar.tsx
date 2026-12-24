@@ -71,7 +71,7 @@ export const CartSideBar = ({isCartOpen, setIsCartOpen} : {isCartOpen : boolean,
                     <span>Total</span>
                     <span>{formatPrice(totalPrice)}</span>
                 </div>
-                <CheckoutForm />
+                <CheckoutForm onLeave={() => {setIsCartOpen(false)}} />
             </div>
         </aside>
     );
