@@ -56,10 +56,16 @@ export const adminApi = {
         }
     },
 
-    // GET /api/admin/orders?page=&limit=&date=: newest first. `date` null means all days.
+    // GET /api/admin/orders?page=&limit=&date=&offset=: newest first. `date` null means all days.
+    // `offset` is the browser's time zone on that day (minutes, like getTimezoneOffset),
+    // so the server can use the admin's day, not its own. Until the backend reads it,
+    // the day is the server's day (UTC on the live site).
     getOrders: async (page: number, date: string | null): Promise<AdminOrder[]> => {
         const query = new URLSearchParams({ page: String(page), limit: String(ORDERS_PAGE_SIZE) });
-        if (date !== null) query.set("date", date);
+        if (date !== null) {
+            query.set("date", date);
+            query.set("offset", String(new Date(`${date}T00:00:00`).getTimezoneOffset()));
+        }
         return api.get(`/api/admin/orders?${query}`, z.array(AdminOrderSchema));
     },
 };
