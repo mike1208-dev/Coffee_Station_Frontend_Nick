@@ -19,6 +19,15 @@ type adminStoreType = {
     loadOrders: (page: number, date: string | null) => Promise<void>;
 };
 
+// 401: the session ended, so the site shows the user as logged out and the page
+// sends them to login. 403: the user is no longer the admin, so the site asks again
+// who is logged in and the page sends them home.
+const handleAuthError = (err: unknown) => {
+    if (!(err instanceof ApiError)) return;
+    if (err.status === 401) authStore.setState({ user: null });
+    if (err.status === 403) void authStore.getState().checkSession();
+};
+
 export const adminStore = create<adminStoreType>((set, get) => ({
     date: null,
     bookings: [],
@@ -39,8 +48,7 @@ export const adminStore = create<adminStoreType>((set, get) => ({
             set({ bookings, isLoading: false });
         } catch (err) {
             if (get().date !== date) return;
-            // 401: the session ended, so the site shows the user as logged out.
-            if (err instanceof ApiError && err.status === 401) authStore.setState({ user: null });
+            handleAuthError(err);
             set({ error: getErrorMessage(err), isLoading: false });
         }
     },
@@ -56,7 +64,7 @@ export const adminStore = create<adminStoreType>((set, get) => ({
             set({ orders, isLoadingOrders: false });
         } catch (err) {
             if (!isStillWanted()) return;
-            if (err instanceof ApiError && err.status === 401) authStore.setState({ user: null });
+            handleAuthError(err);
             set({ orders: [], ordersError: getErrorMessage(err), isLoadingOrders: false });
         }
     },

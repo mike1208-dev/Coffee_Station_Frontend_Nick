@@ -3,7 +3,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Home } from "../../pages/Home";
 import { Layout } from "../layout/Layout";
 import { PROFILE_ENABLED } from "../../api/profileApi";
-import { ADMIN_ENABLED } from "../../api/adminApi";
 
 // Home stays in the main script: most visits start there, so it shows
 // without a second download. Its two sliders load on their own (see Home.tsx).
@@ -36,8 +35,8 @@ export const Router = () => {
                         <Route path="/login" element={<Login/>}/>
                         <Route path="/register" element={<Register/>}/>
                         {PROFILE_ENABLED && <Route path="/profile" element={<Profile/>}/>}
-                        {ADMIN_ENABLED && <Route path="/admin" element={<AdminBookings/>}/>}
-                        {ADMIN_ENABLED && <Route path="/admin/orders" element={<AdminOrders/>}/>}
+                        <Route path="/admin" element={<AdminBookings/>}/>
+                        <Route path="/admin/orders" element={<AdminOrders/>}/>
                         <Route path="*" element={<NotFound/>}/>
                     </Route>
                 </Routes>
