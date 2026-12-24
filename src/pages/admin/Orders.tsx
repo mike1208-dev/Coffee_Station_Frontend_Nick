@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ORDERS_PAGE_SIZE, type AdminOrder } from "../../api/adminApi";
 import { adminStore } from "../../store/adminStore";
+import { authStore } from "../../store/authStore";
 import { formatPrice } from "../../shared/lib/formatPrice";
 import { AdminLayout } from "./AdminLayout";
 
@@ -15,10 +16,13 @@ export const AdminOrders = () => {
     const isLoading = adminStore((state) => state.isLoadingOrders);
     const error = adminStore((state) => state.ordersError);
     const loadOrders = adminStore((state) => state.loadOrders);
+    // Load only for the admin, like the bookings page: a visitor or a customer is
+    // sent away by AdminLayout and must not call the API first.
+    const isAdmin = authStore((state) => state.user?.role === "Admin");
 
     useEffect(() => {
-        void loadOrders(page, date || null);
-    }, [page, date, loadOrders]);
+        if (isAdmin) void loadOrders(page, date || null);
+    }, [isAdmin, page, date, loadOrders]);
 
     // A new day starts again at page 1.
     const changeDate = (newDate: string) => {

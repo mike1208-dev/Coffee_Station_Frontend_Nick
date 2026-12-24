@@ -15,6 +15,3 @@ export const addDays = (date: string, days: number) => {
     const [year, month, dayOfMonth] = date.split("-").map(Number);
     return toDateString(new Date(year, month - 1, dayOfMonth + days));
 };
-
-// The local "YYYY-MM-DD" of a time from the server, such as "2026-12-18T09:30:00.000Z".
-export const localDateOf = (isoTime: string) => toDateString(new Date(isoTime));

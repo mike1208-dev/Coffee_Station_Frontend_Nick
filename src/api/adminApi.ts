@@ -1,16 +1,14 @@
 import { z } from "zod";
-import { ApiError } from "./client";
-import { getSessionAccount, waitLikeTheServer } from "./fakeAccounts";
-import { localDate, localDateOf } from "../shared/lib/localDate";
+import { api } from "./client";
 import { BookingTimeSchema } from "../store/bookingStore";
 
-// A booking as the admin API will send it (backend #47): with the phone, which
+// A booking as the admin API sends it (backend #47): with the phone, which
 // only the admin may see.
 export const AdminBookingSchema = z.object({
     id: z.string(),
     name: z.string(),
     phone: z.string(),
-    date: z.string(), // "2026-12-18"
+    date: z.string(), // "2026-12-18T00:00:00.000Z"
     time: BookingTimeSchema,
     guestCount: z.number(),
     note: z.string().nullable(),
@@ -18,7 +16,7 @@ export const AdminBookingSchema = z.object({
 
 export type AdminBooking = z.infer<typeof AdminBookingSchema>;
 
-// An order as the admin API will send it (backend #55).
+// An order as the admin API sends it (backend #55).
 export const AdminOrderSchema = z.object({
     id: z.string(),
     orderNumber: z.string(),
@@ -39,104 +37,37 @@ export type AdminOrder = z.infer<typeof AdminOrderSchema>;
 
 export const ORDERS_PAGE_SIZE = 10;
 
-// ---------------------------------------------------------------------------
-// FAKE ADMIN API until #59 connects the real one (backend #47).
-// Pages and stores call only `adminApi`, so #59 changes this file (and drops ADMIN_ENABLED).
-// Try: today and tomorrow have bookings, other days have none; there are 25 orders
-// over the last 2 days; and any day before 2020 answers with a server error.
-// ---------------------------------------------------------------------------
+// The most the backend sends in one answer (its MAX_PAGE_SIZE).
+const MAX_PAGE_SIZE = 100;
 
-export const ADMIN_ENABLED = import.meta.env.DEV;
-
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const FAKE_ERROR_BEFORE = "2020-01-01";
-
-type SampleBooking = Omit<AdminBooking, "id" | "date">;
-
-const TODAY_SAMPLES: SampleBooking[] = [
-    { name: "Anna", phone: "555-0123", time: "Morning", guestCount: 2, note: null },
-    { name: "Ben", phone: "555-0456", time: "Morning", guestCount: 4, note: "A high chair, please" },
-    { name: "Chris", phone: "555-0789", time: "Afternoon", guestCount: 3, note: null },
-    { name: "Dana", phone: "555-0321", time: "Evening", guestCount: 6, note: "Birthday" },
-    { name: "Eli", phone: "555-0654", time: "Evening", guestCount: 1, note: null },
-];
-
-const TOMORROW_SAMPLES: SampleBooking[] = [
-    { name: "Fay", phone: "555-0987", time: "Afternoon", guestCount: 2, note: null },
-    { name: "Gus", phone: "555-0246", time: "Evening", guestCount: 5, note: "Window table if possible" },
-];
-
-const samplesFor = (date: string): AdminBooking[] => {
-    const samples = date === localDate() ? TODAY_SAMPLES : date === localDate(1) ? TOMORROW_SAMPLES : [];
-    return samples.map((booking, i) => ({ ...booking, id: `fake-${date}-${i}`, date }));
-};
-
-const SAMPLE_PRODUCTS = [
-    { productName: "Latte", unitPrice: 4.5 },
-    { productName: "Espresso", unitPrice: 3 },
-    { productName: "Croissant", unitPrice: 3.75 },
-    { productName: "Cheesecake", unitPrice: 5.25 },
-];
-const SAMPLE_NAMES = ["Anna", "Ben", "Chris", "Dana", "Eli"];
-const STATUSES = ["Pending", "Confirmed", "Completed", "Cancelled"] as const;
-const SAMPLE_ORDER_COUNT = 25;
-const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
-
-// 25 orders, one every 2 hours back from now, newest first: enough for 3 pages.
-const makeSampleOrders = (): AdminOrder[] =>
-    Array.from({ length: SAMPLE_ORDER_COUNT }, (_, i) => {
-        const items = [
-            { ...SAMPLE_PRODUCTS[i % 4], quantity: (i % 3) + 1 },
-            ...(i % 2 === 0 ? [{ ...SAMPLE_PRODUCTS[(i + 1) % 4], quantity: 1 }] : []),
-        ];
-        const total = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-        return {
-            id: `fake-order-${i}`,
-            orderNumber: `CS-${1000 + SAMPLE_ORDER_COUNT - i}`,
-            customerName: SAMPLE_NAMES[i % 5],
-            phone: `555-01${10 + i}`,
-            note: i % 4 === 0 ? "No sugar, please" : null,
-            status: STATUSES[i % 4],
-            totalPrice: Math.round(total * 100) / 100,
-            createdAt: new Date(Date.now() - i * TWO_HOURS_MS).toISOString(),
-            items,
-        };
-    });
-
-// The server checks the role on every request; the pages only hide themselves.
-const checkIsAdmin = async () => {
-    const account = await getSessionAccount();
-    if (!account) throw new ApiError("Please log in", 401);
-    if (account.user.role !== "Admin") throw new ApiError("Only the admin can see this", 403);
-};
-
+// Both need the admin's login: the server answers 401 without it and 403 for a Customer.
+// The page only hides itself; the server checks the role on every request.
 export const adminApi = {
-    // GET /api/admin/bookings?date=YYYY-MM-DD: sorted by time, like the real API.
+    // GET /api/admin/bookings?date=YYYY-MM-DD: sorted by time, then by when they were made.
+    // One answer holds at most 100 bookings and a full day can have more (3 times 40 guests),
+    // so the next page is asked for while a page comes back full.
     getBookingsOfDay: async (date: string): Promise<AdminBooking[]> => {
-        await waitLikeTheServer();
-        // Off in the live build; the bundler then drops the fake below.
-        if (!ADMIN_ENABLED) throw new ApiError("Admin is not available yet", 503);
-
-        await checkIsAdmin();
-
-        if (!DATE_PATTERN.test(date)) throw new ApiError("Date must be YYYY-MM-DD", 400);
-        if (date < FAKE_ERROR_BEFORE) throw new ApiError("Something went wrong on the server", 500);
-        return samplesFor(date);
+        const bookings: AdminBooking[] = [];
+        for (let page = 1; ; page++) {
+            const query = new URLSearchParams({ date, limit: String(MAX_PAGE_SIZE), page: String(page) });
+            const answer = await api.get(`/api/admin/bookings?${query}`, z.array(AdminBookingSchema));
+            bookings.push(...answer);
+            if (answer.length < MAX_PAGE_SIZE) return bookings;
+        }
     },
 
-    // GET /api/admin/orders?page=&pageSize=&date=: newest first, like the real API.
-    // `date` null means all days.
+    // GET /api/admin/orders?page=&limit=&date=&offset=: newest first. `date` null means all days.
+    // `offset` is the browser's time zone on that day (minutes, like getTimezoneOffset),
+    // so the server can use the admin's day, not its own. Until the backend reads it,
+    // the day is the server's day (UTC on the live site).
     getOrders: async (page: number, date: string | null): Promise<AdminOrder[]> => {
-        await waitLikeTheServer();
-        // Off in the live build; the bundler then drops the fake below.
-        if (!ADMIN_ENABLED) throw new ApiError("Admin is not available yet", 503);
-        await checkIsAdmin();
-
-        if (date !== null && !DATE_PATTERN.test(date)) throw new ApiError("Date must be YYYY-MM-DD", 400);
-        if (date !== null && date < FAKE_ERROR_BEFORE) throw new ApiError("Something went wrong on the server", 500);
-
-        const orders = makeSampleOrders().filter((order) => date === null || localDateOf(order.createdAt) === date);
-        const start = (page - 1) * ORDERS_PAGE_SIZE;
-        return orders.slice(start, start + ORDERS_PAGE_SIZE);
+        const query = new URLSearchParams({ page: String(page), limit: String(ORDERS_PAGE_SIZE) });
+        if (date !== null) {
+            query.set("date", date);
+            // Rounded: for old dates (before 1900) the browser uses the old local time,
+            // which is not whole minutes (-558.98 in Tokyo), and the server wants a whole number.
+            query.set("offset", String(Math.round(new Date(`${date}T00:00:00`).getTimezoneOffset())));
+        }
+        return api.get(`/api/admin/orders?${query}`, z.array(AdminOrderSchema));
     },
 };

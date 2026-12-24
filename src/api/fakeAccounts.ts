@@ -1,10 +1,10 @@
 import { authApi, type AuthUser } from "./authApi";
 
 // ---------------------------------------------------------------------------
-// FAKE PROFILE DATA for the fake profile and admin pages.
-// The login is real (#55): these fakes ask the real API who is logged in,
+// FAKE PROFILE DATA for the fake profile page.
+// The login is real (#55): the fake asks the real API who is logged in,
 // and keep only the phone and a fake password in memory (a reload starts again).
-// #58 and #59 replace the fakes with the real API, and then this file is deleted.
+// #58 replaces the fake with the real API, and then this file is deleted.
 // ---------------------------------------------------------------------------
 
 export const FAKE_DELAY_MS = 500;
