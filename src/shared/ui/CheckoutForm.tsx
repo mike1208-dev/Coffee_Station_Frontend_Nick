@@ -19,7 +19,8 @@ export const CheckoutForm = ({ onLeave }: { onLeave: () => void }) => {
         sendToLogin();
     };
 
-    const buttonText = isSubmitting ? "Placing order..." : user ? "Checkout" : "Log in to check out";
+    // While we ask who is logged in, a neutral text (the button is disabled meanwhile).
+    const buttonText = isSubmitting ? "Placing order..." : user || isCheckingSession ? "Checkout" : "Log in to check out";
 
     return (
         <form

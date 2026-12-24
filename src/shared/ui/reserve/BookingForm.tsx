@@ -55,7 +55,8 @@ export const BookingForm = () => {
         removeFromSession(DRAFT_KEY);
     };
 
-    const buttonText = isSubmitting ? "Reserving..." : user ? "Confirm Reservation" : "Log in to reserve";
+    // While we ask who is logged in, a neutral text (the button is disabled meanwhile).
+    const buttonText = isSubmitting ? "Reserving..." : user || isCheckingSession ? "Confirm Reservation" : "Log in to reserve";
 
     return (
         <section className="min-h-screen relative overflow-hidden flex items-center justify-center mt-8 sm:mt-12">

@@ -80,6 +80,19 @@ export const cartStore = create<cartStoreType>((set, get) => ({
     },
 }));
 
+// A saved cart can be old. When the menu loads (App.tsx loads it on every page), take
+// each product's current name, price and image, and drop products that are no longer
+// on the menu. Otherwise the cart could show an old total or send an id the server
+// refuses. The menu is loaded whole, not by category, so nothing on it is dropped by mistake.
+productsStore.subscribe((state, previous) => {
+    if (state.products === previous.products || state.products.length === 0) return;
+    const current = cartStore.getState().cartProducts.flatMap((item) => {
+        const product = state.products.find((p) => p.id === item.id);
+        return product ? [{ ...item, name: product.name, price: product.price, image: product.imageUrl }] : [];
+    });
+    cartStore.setState({ cartProducts: current });
+});
+
 // Save every change.
 cartStore.subscribe((state) => {
     saveToSession(CART_KEY, state.cartProducts);
