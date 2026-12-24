@@ -1,16 +1,24 @@
 import { create } from "zustand";
+import { z } from "zod";
 import { productsStore } from "./productsStore";
+import { loadFromSession, saveToSession } from "../shared/lib/sessionSave";
 
 // The backend accepts at most 20 of one product per order.
 const MAX_PER_PRODUCT = 20;
 
-interface cartProductsType {
-    id: string;
-    name: string;
-    price: number;
-    image: string;
-    amount: number;
-}
+// The cart is kept for this tab, so it survives the trip to the login page and a reload.
+// The prices here are only for showing: the backend sets the real ones.
+const CART_KEY = "coffee-station-cart";
+
+const CartProductSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    price: z.number().nonnegative(),
+    image: z.string(),
+    amount: z.number().int().min(1).max(MAX_PER_PRODUCT),
+});
+
+type cartProductsType = z.infer<typeof CartProductSchema>;
 
 type cartStoreType = {
     cartProducts: cartProductsType[];
@@ -22,7 +30,8 @@ type cartStoreType = {
 
 export const cartStore = create<cartStoreType>((set, get) => ({
 
-    cartProducts: [],
+    // A saved cart that is broken or has an old shape is dropped.
+    cartProducts: loadFromSession(CART_KEY, z.array(CartProductSchema)) ?? [],
 
     increase: (id, x) => {
         const item = get().cartProducts.find((p) => p.id === id);
@@ -70,6 +79,11 @@ export const cartStore = create<cartStoreType>((set, get) => ({
         set({ cartProducts: [] });
     },
 }));
+
+// Save every change.
+cartStore.subscribe((state) => {
+    saveToSession(CART_KEY, state.cartProducts);
+});
 
 // Totals are calculated from the items every time, so they can never get out of sync.
 // Prices are added in cents, because decimals like 0.1 + 0.2 are not exact in JavaScript.

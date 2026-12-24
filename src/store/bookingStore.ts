@@ -1,15 +1,16 @@
 import { create } from "zustand";
-import { api } from "../api/client";
+import { api, ApiError } from "../api/client";
 import { z } from "zod";
 import { getErrorMessage } from "../shared/lib/getErrorMessage";
+import { authStore } from "./authStore";
+import type { SubmitResult } from "./orderStore";
 
 export const BookingTimeSchema = z.enum(["Morning", "Afternoon", "Evening"]);
 export type BookingTime = z.infer<typeof BookingTimeSchema>;
 
 // What the form sends. The names match the backend exactly.
+// No name or phone: the server copies them from the logged-in account.
 export interface BookingInput {
-    name: string;
-    phone: string;
     date: string; // "YYYY-MM-DD"
     time: BookingTime;
     guestCount: number;
@@ -30,7 +31,7 @@ type bookingStoreType = {
     isSubmitting: boolean;
     error: string | null;
     savedBooking: SavedBooking | null;
-    createBooking: (input: BookingInput) => Promise<void>;
+    createBooking: (input: BookingInput) => Promise<SubmitResult>;
     reset: () => void;
 };
 
@@ -41,16 +42,23 @@ export const bookingStore = create<bookingStoreType>((set, get) => ({
 
     createBooking: async (input) => {
         // A second click while the first request runs does nothing.
-        if (get().isSubmitting) return;
+        if (get().isSubmitting) return "failed";
 
         set({ isSubmitting: true, error: null });
         try {
             const booking = await api.post("/api/bookings", input, SavedBookingSchema);
             set({ savedBooking: booking, isSubmitting: false });
+            return "done";
         } catch (err) {
-            // The form keeps its values, so the customer can fix them and try again.
-            const message = getErrorMessage(err);
-            set({ error: message, isSubmitting: false });
+            // The form keeps its values, so the customer can fix them and try again
+            // (after logging in, for a 401).
+            if (err instanceof ApiError && err.status === 401) {
+                authStore.setState({ user: null });
+                set({ isSubmitting: false });
+                return "login";
+            }
+            set({ error: getErrorMessage(err), isSubmitting: false });
+            return "failed";
         }
     },
 
