@@ -64,7 +64,9 @@ export const adminApi = {
         const query = new URLSearchParams({ page: String(page), limit: String(ORDERS_PAGE_SIZE) });
         if (date !== null) {
             query.set("date", date);
-            query.set("offset", String(new Date(`${date}T00:00:00`).getTimezoneOffset()));
+            // Rounded: for old dates (before 1900) the browser uses the old local time,
+            // which is not whole minutes (-558.98 in Tokyo), and the server wants a whole number.
+            query.set("offset", String(Math.round(new Date(`${date}T00:00:00`).getTimezoneOffset())));
         }
         return api.get(`/api/admin/orders?${query}`, z.array(AdminOrderSchema));
     },
