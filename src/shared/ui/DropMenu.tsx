@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router-dom";
 import { navItems } from "../data/navItems";
 import { authStore } from "../../store/authStore";
 import { LOGIN_PATH, PROFILE_PATH, loginLinkState } from "../lib/loginLinkState";
-import { PROFILE_ENABLED } from "../../api/profileApi";
 
 export const DropMenu = ({isDropMenuOpen, setIsDropMenuOpen} : {isDropMenuOpen : boolean, setIsDropMenuOpen: (value: boolean) => void}) => {
 
@@ -33,18 +32,14 @@ export const DropMenu = ({isDropMenuOpen, setIsDropMenuOpen} : {isDropMenuOpen :
                 {!isCheckingSession && (user ? (
                     <p className="text-coffee-900">
                         Logged in as <span className="font-bold break-all">{user.username}</span>
-                        {PROFILE_ENABLED && (
-                            <>
-                                {" · "}
-                                <Link
-                                    to={PROFILE_PATH}
-                                    onClick={() => {setIsDropMenuOpen(false)}}
-                                    className="font-bold underline"
-                                >
-                                    My profile
-                                </Link>
-                            </>
-                        )}
+                        {" · "}
+                        <Link
+                            to={PROFILE_PATH}
+                            onClick={() => {setIsDropMenuOpen(false)}}
+                            className="font-bold underline"
+                        >
+                            My profile
+                        </Link>
                         {" · "}
                         <button
                             type="button"
