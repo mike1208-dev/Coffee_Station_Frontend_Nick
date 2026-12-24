@@ -104,8 +104,8 @@ const makeSampleOrders = (): AdminOrder[] =>
     });
 
 // The server checks the role on every request; the pages only hide themselves.
-const checkIsAdmin = () => {
-    const account = getSessionAccount();
+const checkIsAdmin = async () => {
+    const account = await getSessionAccount();
     if (!account) throw new ApiError("Please log in", 401);
     if (account.user.role !== "Admin") throw new ApiError("Only the admin can see this", 403);
 };
@@ -117,7 +117,7 @@ export const adminApi = {
         // Off in the live build; the bundler then drops the fake below.
         if (!ADMIN_ENABLED) throw new ApiError("Admin is not available yet", 503);
 
-        checkIsAdmin();
+        await checkIsAdmin();
 
         if (!DATE_PATTERN.test(date)) throw new ApiError("Date must be YYYY-MM-DD", 400);
         if (date < FAKE_ERROR_BEFORE) throw new ApiError("Something went wrong on the server", 500);
@@ -130,7 +130,7 @@ export const adminApi = {
         await waitLikeTheServer();
         // Off in the live build; the bundler then drops the fake below.
         if (!ADMIN_ENABLED) throw new ApiError("Admin is not available yet", 503);
-        checkIsAdmin();
+        await checkIsAdmin();
 
         if (date !== null && !DATE_PATTERN.test(date)) throw new ApiError("Date must be YYYY-MM-DD", 400);
         if (date !== null && date < FAKE_ERROR_BEFORE) throw new ApiError("Something went wrong on the server", 500);

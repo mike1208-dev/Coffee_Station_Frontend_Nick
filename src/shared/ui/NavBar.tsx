@@ -7,7 +7,6 @@ import { HamburgerBtn } from "./buttons/HamburgerBtn";
 import { navItems } from "../data/navItems";
 import { authStore } from "../../store/authStore";
 import { LOGIN_PATH, PROFILE_PATH, loginLinkState } from "../lib/loginLinkState";
-import { LOGIN_ENABLED } from "../../api/authApi";
 import { PROFILE_ENABLED } from "../../api/profileApi";
 
 // Icon only, like the cart: the bar has no room for more text. Below 1024 px
@@ -56,7 +55,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     <LuShoppingBag />
                     <CartNumBadge num={totalNum} />
                 </button>
-                {LOGIN_ENABLED && (user ? (PROFILE_ENABLED ? (
+                {user ? (PROFILE_ENABLED ? (
                     <Link
                         to={PROFILE_PATH}
                         className={authIconClass}
@@ -85,7 +84,7 @@ export const NavBar = ({isCartOpen, isDropMenuOpen, setIsCartOpen, setIsDropMenu
                     >
                         <LuUser aria-hidden="true" />
                     </Link>
-                ))}
+                )}
                 <Link to="/reserve" className="hidden lg:block">
                     <Button content="Reserve" className="mdRound_dark_btn block"/>
                 </Link>

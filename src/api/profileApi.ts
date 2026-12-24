@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ApiError } from "./client";
-import { endSession, getSessionAccount, removeAccount, waitLikeTheServer } from "./fakeAccounts";
+import { getSessionAccount, removeAccount, waitLikeTheServer, type FakeAccount } from "./fakeAccounts";
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH, PHONE_MAX_LENGTH } from "../shared/data/formLimits";
 
 // The profile as the server will send it (GET /api/users/me, backend #54): never a password.
@@ -32,15 +32,15 @@ const NewPasswordSchema = z.string()
     .max(PASSWORD_MAX_LENGTH, `New password must be at most ${PASSWORD_MAX_LENGTH} characters`);
 
 // Like the real API: every call needs a login. 401 means "your session ended".
-const getLoggedInAccount = () => {
-    const account = getSessionAccount();
+const getLoggedInAccount = async () => {
+    const account = await getSessionAccount();
     if (!account) {
         throw new ApiError("Please log in", 401);
     }
     return account;
 };
 
-const toProfile = (account: NonNullable<ReturnType<typeof getSessionAccount>>): Profile => ({
+const toProfile = (account: FakeAccount): Profile => ({
     ...account.user,
     phone: account.phone,
 });
@@ -51,7 +51,7 @@ export const profileApi = {
         await waitLikeTheServer();
         // Off in the live build; the bundler then drops the fake below.
         if (!PROFILE_ENABLED) throw new ApiError("Profile is not available yet", 503);
-        return toProfile(getLoggedInAccount());
+        return toProfile(await getLoggedInAccount());
     },
 
     // PATCH /api/users/me: only the phone can change.
@@ -59,7 +59,7 @@ export const profileApi = {
         await waitLikeTheServer();
         // Off in the live build; the bundler then drops the fake below.
         if (!PROFILE_ENABLED) throw new ApiError("Profile is not available yet", 503);
-        const account = getLoggedInAccount();
+        const account = await getLoggedInAccount();
         const parsed = PhoneSchema.safeParse(phone);
         if (!parsed.success) {
             throw new ApiError(parsed.error.issues[0].message, 400);
@@ -69,12 +69,12 @@ export const profileApi = {
     },
 
     // PATCH /api/users/me/password: the user stays logged in on this device.
-    // The real API also limits the tries; the fake doesn't.
+    // The real API also limits the tries; the fake doesn't. Its password is "fake-password".
     changePassword: async (currentPassword: string, newPassword: string): Promise<void> => {
         await waitLikeTheServer();
         // Off in the live build; the bundler then drops the fake below.
         if (!PROFILE_ENABLED) throw new ApiError("Profile is not available yet", 503);
-        const account = getLoggedInAccount();
+        const account = await getLoggedInAccount();
         // 400, not 401: the frontend treats 401 as "session ended" (backend #58).
         if (currentPassword !== account.password) {
             throw new ApiError("Current password is wrong", 400);
@@ -94,7 +94,7 @@ export const profileApi = {
         await waitLikeTheServer();
         // Off in the live build; the bundler then drops the fake below.
         if (!PROFILE_ENABLED) throw new ApiError("Profile is not available yet", 503);
-        const account = getLoggedInAccount();
+        const account = await getLoggedInAccount();
         // 400, not 401: the frontend treats 401 as "session ended" (backend #54).
         if (password !== account.password) {
             throw new ApiError("Password is wrong", 400);
@@ -103,7 +103,6 @@ export const profileApi = {
         if (account.user.role === "Admin") {
             throw new ApiError("The admin account can't be deleted", 409);
         }
-        removeAccount(account.user.id);
-        endSession();
+        await removeAccount(account.user.id);
     },
 };

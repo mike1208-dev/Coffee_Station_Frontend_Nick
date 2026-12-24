@@ -11,6 +11,7 @@ import {
     USERNAME_MAX_LENGTH,
     USERNAME_MIN_LENGTH,
 } from "../shared/data/formLimits";
+import { errorFields, type FormField } from "../shared/lib/errorFields";
 import { getPathAfterLogin } from "../shared/lib/pathAfterLogin";
 import { LOGIN_PATH, loginLinkState } from "../shared/lib/loginLinkState";
 
@@ -40,8 +41,11 @@ export const Register = () => {
         return <Navigate to={getPathAfterLogin(user, location.state, PATH_AFTER_REGISTER)} replace />;
     }
 
-    // Each input is described by its hint, and also by the error while one shows.
-    const describedBy = (hintId: string) => (error ? `${hintId} ${ERROR_ID}` : hintId);
+    // Only the fields the error is about (for example a taken username) are marked.
+    const fields = errorFields(error);
+    const isInvalid = (field: FormField) => fields.includes(field);
+    // Each input is described by its hint, and also by the error while it is about that input.
+    const describedBy = (field: FormField, hintId: string) => (isInvalid(field) ? `${hintId} ${ERROR_ID}` : hintId);
 
     return (
         <main className="py-24 sm:py-32 px-4 sm:px-6">
@@ -75,8 +79,8 @@ export const Register = () => {
                                     autoComplete="username"
                                     autoCapitalize="none"
                                     spellCheck={false}
-                                    aria-invalid={error ? true : undefined}
-                                    aria-describedby={describedBy(USERNAME_HINT_ID)}
+                                    aria-invalid={isInvalid("username") || undefined}
+                                    aria-describedby={describedBy("username", USERNAME_HINT_ID)}
                                     className="form_input form_input-icon"
                                 />
                             </div>
@@ -95,8 +99,8 @@ export const Register = () => {
                                 minLength={PASSWORD_MIN_LENGTH}
                                 maxLength={PASSWORD_MAX_LENGTH}
                                 autoComplete="new-password"
-                                aria-invalid={error ? true : undefined}
-                                aria-describedby={describedBy(PASSWORD_HINT_ID)}
+                                aria-invalid={isInvalid("password") || undefined}
+                                aria-describedby={describedBy("password", PASSWORD_HINT_ID)}
                             />
                             <p id={PASSWORD_HINT_ID} className="text-smTxt text-coffee-900">
                                 At least {PASSWORD_MIN_LENGTH} characters
@@ -115,8 +119,8 @@ export const Register = () => {
                                     required
                                     maxLength={PHONE_MAX_LENGTH}
                                     autoComplete="tel"
-                                    aria-invalid={error ? true : undefined}
-                                    aria-describedby={describedBy(PHONE_HINT_ID)}
+                                    aria-invalid={isInvalid("phone") || undefined}
+                                    aria-describedby={describedBy("phone", PHONE_HINT_ID)}
                                     className="form_input form_input-icon"
                                 />
                             </div>
