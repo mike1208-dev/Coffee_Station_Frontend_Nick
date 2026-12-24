@@ -41,13 +41,22 @@ const send = async (path: string, init?: RequestInit): Promise<Response> => {
 // So requests that get a 401 at the same time share one refresh.
 let refreshing: Promise<boolean> | null = null;
 
-const refreshSession = () => {
-  refreshing ??= send(`${AUTH_PATH}refresh-token`, { method: "POST" })
+const refreshOnce = () =>
+  send(`${AUTH_PATH}refresh-token`, { method: "POST" })
     .then((res) => res.ok)
-    .catch(() => false)
-    .finally(() => {
-      refreshing = null;
-    });
+    .catch(() => false);
+
+// The tabs of one browser share the cookies, so they must not refresh at the same
+// time either: the lock makes them wait for each other, and a later tab then sends
+// the new refresh token. Without Web Locks (only on https or localhost) each tab
+// refreshes on its own.
+const refreshOneTabAtATime = () =>
+  "locks" in navigator ? navigator.locks.request("refresh-session", refreshOnce) : refreshOnce();
+
+const refreshSession = () => {
+  refreshing ??= refreshOneTabAtATime().finally(() => {
+    refreshing = null;
+  });
   return refreshing;
 };
 
