@@ -40,6 +40,11 @@ export const ORDERS_PAGE_SIZE = 10;
 // The most the backend sends in one answer (its MAX_PAGE_SIZE).
 const MAX_PAGE_SIZE = 100;
 
+// The browser's time zone at that moment, in minutes, as the server wants it.
+// Rounded: for old dates (before about 1850) the browser uses the old local time,
+// which is not whole minutes (-558.98 in Tokyo).
+const offsetAt = (moment: Date) => String(Math.round(moment.getTimezoneOffset()));
+
 // Both need the admin's login: the server answers 401 without it and 403 for a Customer.
 // The page only hides itself; the server checks the role on every request.
 export const adminApi = {
@@ -56,17 +61,20 @@ export const adminApi = {
         }
     },
 
-    // GET /api/admin/orders?page=&limit=&date=&offset=: newest first. `date` null means all days.
-    // `offset` is the browser's time zone on that day (minutes, like getTimezoneOffset),
-    // so the server can use the admin's day, not its own. Until the backend reads it,
-    // the day is the server's day (UTC on the live site).
+    // GET /api/admin/orders?page=&limit=&date=&offset=&endOffset=: newest first. `date` null means all days.
+    // `offset` and `endOffset` are the browser's time zone at that day's midnight and at
+    // the next one, so the server uses the admin's day, not its own. They differ on a
+    // summer time change day (23 or 25 hours).
     getOrders: async (page: number, date: string | null): Promise<AdminOrder[]> => {
         const query = new URLSearchParams({ page: String(page), limit: String(ORDERS_PAGE_SIZE) });
         if (date !== null) {
+            const midnight = new Date(`${date}T00:00:00`);
+            const nextMidnight = new Date(midnight);
+            // setDate keeps 00:00 local time, also across a summer time change.
+            nextMidnight.setDate(nextMidnight.getDate() + 1);
             query.set("date", date);
-            // Rounded: for old dates (before 1900) the browser uses the old local time,
-            // which is not whole minutes (-558.98 in Tokyo), and the server wants a whole number.
-            query.set("offset", String(Math.round(new Date(`${date}T00:00:00`).getTimezoneOffset())));
+            query.set("offset", offsetAt(midnight));
+            query.set("endOffset", offsetAt(nextMidnight));
         }
         return api.get(`/api/admin/orders?${query}`, z.array(AdminOrderSchema));
     },
