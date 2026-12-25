@@ -40,6 +40,22 @@ export const ORDERS_PAGE_SIZE = 10;
 // The most the backend sends in one answer (its MAX_PAGE_SIZE).
 const MAX_PAGE_SIZE = 100;
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// The browser's time zone at the start of a day ("YYYY-MM-DD"), in minutes, as the
+// server wants it (like getTimezoneOffset: Tokyo -540). Measured as local midnight
+// minus UTC midnight, not with getTimezoneOffset(): where the clocks skip midnight
+// (Santiago, Beirut, Havana) the day starts at 01:00 with the new offset, and the
+// difference still gives the start of the day.
+// Rounded: for old dates (before about 1850) the browser uses the old local time,
+// which is not whole minutes (-558.98 in Tokyo).
+const offsetAt = (day: string) =>
+    String(Math.round((new Date(`${day}T00:00:00`).getTime() - new Date(`${day}T00:00:00Z`).getTime()) / 60_000));
+
+// "2026-12-24" -> "2026-12-25", counted in UTC so local time changes don't matter.
+const nextDayOf = (day: string) =>
+    new Date(new Date(`${day}T00:00:00Z`).getTime() + DAY_MS).toISOString().slice(0, 10);
+
 // Both need the admin's login: the server answers 401 without it and 403 for a Customer.
 // The page only hides itself; the server checks the role on every request.
 export const adminApi = {
@@ -56,17 +72,16 @@ export const adminApi = {
         }
     },
 
-    // GET /api/admin/orders?page=&limit=&date=&offset=: newest first. `date` null means all days.
-    // `offset` is the browser's time zone on that day (minutes, like getTimezoneOffset),
-    // so the server can use the admin's day, not its own. Until the backend reads it,
-    // the day is the server's day (UTC on the live site).
+    // GET /api/admin/orders?page=&limit=&date=&offset=&endOffset=: newest first. `date` null means all days.
+    // `offset` and `endOffset` are the browser's time zone at that day's midnight and at
+    // the next one, so the server uses the admin's day, not its own. They differ on a
+    // summer time change day (23 or 25 hours).
     getOrders: async (page: number, date: string | null): Promise<AdminOrder[]> => {
         const query = new URLSearchParams({ page: String(page), limit: String(ORDERS_PAGE_SIZE) });
         if (date !== null) {
             query.set("date", date);
-            // Rounded: for old dates (before 1900) the browser uses the old local time,
-            // which is not whole minutes (-558.98 in Tokyo), and the server wants a whole number.
-            query.set("offset", String(Math.round(new Date(`${date}T00:00:00`).getTimezoneOffset())));
+            query.set("offset", offsetAt(date));
+            query.set("endOffset", offsetAt(nextDayOf(date)));
         }
         return api.get(`/api/admin/orders?${query}`, z.array(AdminOrderSchema));
     },
